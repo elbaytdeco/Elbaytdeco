@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Bayt Déco | ديكورات منزلية فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --royal: #0b2b1e;
+      --royal-light: #123d2c;
+      --gold: #d4af37;
+      --gold-light: #f1d279;
+      --cream: #f8f6f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream);
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+    }
+    .bg-royal { background-color: var(--royal); }
+    .bg-royal-light { background-color: var(--royal-light); }
+    .text-royal { color: var(--royal); }
+    .text-gold { color: var(--gold); }
+    .text-gold-light { color: var(--gold-light); }
+    .border-gold { border-color: var(--gold); }
+    .bg-cream { background-color: var(--cream); }
+    .gold-gradient {
+      background: linear-gradient(135deg, #d4af37 0%, #f1d279 50%, #c59b27 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .thumb-active {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-40 bg-royal text-white shadow-lg border-b border-yellow-600/30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#top" onclick="navigateToHome(event)" class="flex items-center gap-2.5 shrink-0">
+        <!-- شعار SVG هندسي يحاكي El Bayt Déco -->
+        <svg viewBox="0 0 120 70" class="h-10 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="El Bayt Déco Logo">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="120" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f1d279" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#b8860b" />
+            </linearGradient>
+          </defs>
+          <path d="M12 58V28L32 10V58" stroke="url(#goldGrad)" stroke-width="3" stroke-linejoin="round" />
+          <path d="M22 58V22L38 14" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M36 22L44 30H28L36 22Z" fill="url(#goldGrad)" />
+          <path d="M40 58V34L66 16L92 34V58" stroke="url(#goldGrad)" stroke-width="3" stroke-linejoin="round" />
+          <rect x="61" y="31" width="10" height="10" rx="1" stroke="url(#goldGrad)" stroke-width="2" />
+          <path d="M8 58H112" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg text-gold-light tracking-wide">El Bayt Déco</div>
+          <div class="text-[11px] text-gray-300">ديكورات منزلية فاخرة</div>
+        </div>
+      </a>
+      <nav class="flex items-center gap-2">
+        <button type="button" id="header-back-btn" onclick="navigateToHome()" class="hidden px-3 py-1.5 rounded-full text-xs font-bold text-gold-light border border-yellow-500/40 hover:bg-white/10 transition">
+          تصفح باقي المنتجات
+        </button>
+        <a id="header-products-link" href="#products-section" onclick="navigateToHome(event)" class="px-3 py-1.5 rounded-full text-xs font-bold text-gold-light border border-yellow-500/40 hover:bg-white/10 transition">المنتجات</a>
+        <a href="#order-section" class="px-3.5 py-1.5 rounded-full text-xs font-bold gold-gradient text-royal shadow hover:opacity-95 transition">اطلب الآن</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- عرض المتجر الرئيسي (يظهر عند فتح الرابط العادي) -->
+  <div id="home-view" class="flex-1 flex flex-col">
+    <!-- القسم الترحيبي -->
+    <section id="top" class="bg-royal text-white relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 text-center relative z-10">
+        <span class="inline-block px-4 py-1 rounded-full text-xs font-bold bg-white/10 text-gold-light border border-yellow-500/30 mb-4">
+          توصيل سريع إلى 69 ولاية • الدفع عند الاستلام
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug mb-3">
+          لمسة فخامة ودفء لكل زاوية في <span class="text-gold-light">منزلك</span>
+        </h1>
+        <p class="text-sm sm:text-base text-gray-200 max-w-2xl mx-auto mb-6">
+          اكتشف تشكيلتنا المختارة من الديكورات المنزلية العصرية بجودة عالية وأسعار مدروسة، مع خدمة التوصيل للمنزل أو المكتب في جميع ولايات الجزائر.
+        </p>
+        <a href="#products-section" class="inline-flex items-center justify-center gap-2 gold-gradient text-royal font-extrabold px-7 py-3 rounded-full text-sm shadow-lg hover:scale-[1.02] transition">
+          تصفح المنتجات الآن
+        </a>
+      </div>
+    </section>
+
+    <main class="max-w-6xl w-full mx-auto px-4 py-10">
+      <section id="products-section">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-royal">منتجاتنا المميزة</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">اضغط على أي منتج لفتح صفحته الخاصة ومشاهدة جميع الصور والتفاصيل</p>
+          </div>
+        </div>
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- عرض صفحة الهبوط المستقلة للمنتج (تظهر عند فتح ?p=ID أو #p=ID) -->
+  <div id="product-landing-view" class="hidden flex-1">
+    <div class="max-w-6xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+      <button type="button" onclick="navigateToHome()" class="inline-flex items-center gap-1.5 text-xs font-bold text-royal bg-white border border-yellow-600/30 px-4 py-2 rounded-full shadow-sm hover:bg-cream transition">
+        ← تصفح باقي المنتجات
+      </button>
+      <span class="text-xs font-bold text-green-800 bg-green-50 border border-green-200 px-3 py-1 rounded-full">الدفع عند الاستلام</span>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="bg-white rounded-3xl shadow-md border border-yellow-600/20 overflow-hidden p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <!-- معرض الصور التفاعلي مع دعم التكبير -->
+        <div class="space-y-3">
+          <div class="relative aspect-square bg-cream rounded-2xl overflow-hidden border border-gray-200 flex items-center justify-center group">
+            <img id="lp-main-img" src="" alt="" onclick="openLightboxFromLanding()" class="w-full h-full object-cover cursor-zoom-in transition duration-300 group-hover:scale-[1.02]" title="اضغط لتكبير الصورة" />
+            <button type="button" onclick="openLightboxFromLanding()" class="absolute top-3 left-3 bg-black/60 text-white text-[11px] font-bold px-3 py-1.5 rounded-full hover:bg-black/80 transition flex items-center gap-1">
+              🔍 تكبير
+            </button>
+            <button type="button" id="lp-prev-btn" onclick="stepLandingImage(-1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-royal font-extrabold shadow-lg hover:bg-white transition flex items-center justify-center" aria-label="الصورة السابقة">›</button>
+            <button type="button" id="lp-next-btn" onclick="stepLandingImage(1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-royal font-extrabold shadow-lg hover:bg-white transition flex items-center justify-center" aria-label="الصورة التالية">‹</button>
+            <span id="lp-img-counter" class="hidden absolute bottom-3 left-3 bg-royal/80 text-gold-light text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <div id="lp-thumbs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- تفاصيل المنتج (اختيار النوع واللون موجود داخل استمارة الطلب الموحدة) -->
+        <div class="flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-cream text-royal border border-yellow-600/30">
+              عرض خاص • El Bayt Déco
+            </div>
+            <h1 id="lp-title" class="text-2xl sm:text-3xl font-extrabold text-royal leading-snug"></h1>
+            <div id="lp-price" class="text-2xl sm:text-3xl font-extrabold text-gold"></div>
+            <div class="border-t border-gray-100 pt-3">
+              <h2 class="text-xs font-bold text-gray-500 mb-1.5">وصف المنتج ومميزاته:</h2>
+              <p id="lp-desc" class="text-sm text-gray-700 leading-relaxed whitespace-pre-line"></p>
+            </div>
+            <div class="bg-cream border border-yellow-600/20 rounded-2xl p-3 text-xs text-royal font-bold">
+              اضغط على «اطلب هذا المنتج الآن» لاختيار النوع واللون وملء بيانات التوصيل في استمارة واحدة.
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-gray-100">
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold text-royal">
+              <div class="bg-cream rounded-xl p-2 border border-yellow-600/20">توصيل لـ 69 ولاية</div>
+              <div class="bg-cream rounded-xl p-2 border border-yellow-600/20">الدفع عند الاستلام</div>
+              <div class="bg-cream rounded-xl p-2 border border-yellow-600/20">معاينة قبل الدفع</div>
+            </div>
+            <a href="#order-section" class="block text-center w-full gold-gradient text-royal font-extrabold py-3.5 rounded-2xl text-base shadow-lg hover:opacity-95 transition">
+              اطلب هذا المنتج الآن
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- استمارة الطلب الموحدة -->
+  <section id="order-section" class="max-w-6xl w-full mx-auto px-4 pb-10 pt-2">
+    <div class="bg-white rounded-3xl shadow-md border border-yellow-600/20 overflow-hidden">
+      <div class="bg-royal text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-gold-light">استمارة الطلب السريع</h2>
+          <p class="text-xs text-gray-300">اختر النوع واللون واملأ بياناتك في استمارة واحدة • الدفع عند الاستلام</p>
+        </div>
+        <span class="text-xs font-bold bg-white/10 px-3 py-1 rounded-full text-gold-light">69 ولاية</span>
+      </div>
+
+      <form id="order-form" class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <input type="text" id="hp-field" name="website" autocomplete="off" tabindex="-1" class="hidden" aria-hidden="true" />
+
+        <!-- ملخص المنتج المختار -->
+        <div class="lg:col-span-2 bg-cream rounded-2xl p-4 border border-yellow-600/20 space-y-4 h-fit">
+          <div class="flex items-start gap-3">
+            <img id="order-prod-img" src="" alt="المنتج" onclick="openLightboxForCurrentProduct()" class="w-20 h-20 rounded-xl object-cover border border-yellow-600/30 bg-white shrink-0 cursor-zoom-in" title="اضغط لتكبير الصورة" />
+            <div class="min-w-0 flex-1">
+              <div id="order-prod-name" class="font-extrabold text-royal text-sm leading-snug"></div>
+              <div id="order-prod-variant" class="text-xs text-gray-600 mt-1"></div>
+              <div id="order-prod-price" class="text-base font-extrabold text-gold mt-1"></div>
+            </div>
+          </div>
+
+          <!-- حالة توفر النوع واللون (مفصولين) -->
+          <div id="order-stock-badge" class="hidden text-xs font-bold px-3 py-2 rounded-xl border space-y-1"></div>
+
+          <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2 border border-gray-200">
+            <span class="text-xs font-bold text-royal">الكمية:</span>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="changeQty(-1)" class="w-8 h-8 rounded-lg bg-cream border border-gray-200 font-bold text-royal hover:bg-gray-100">-</button>
+              <span id="order-qty" class="font-extrabold text-sm w-6 text-center">1</span>
+              <button type="button" onclick="changeQty(1)" class="w-8 h-8 rounded-lg bg-cream border border-gray-200 font-bold text-royal hover:bg-gray-100">+</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs border-t border-yellow-600/20 pt-3">
+            <div class="flex justify-between text-gray-600">
+              <span>سعر المنتجات:</span>
+              <span id="summary-subtotal" class="font-bold text-gray-800">0 دج</span>
+            </div>
+            <div class="flex justify-between text-gray-600">
+              <span>سعر التوصيل:</span>
+              <span id="summary-delivery" class="font-bold text-gray-800">اختر الولاية</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-royal pt-2 border-t border-dashed border-gray-300">
+              <span>المجموع الكلي:</span>
+              <span id="summary-total" class="text-gold">0 دج</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- حقول النوع واللون + بيانات الزبون في استمارة واحدة -->
+        <div class="lg:col-span-3 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-cream/70 p-3.5 rounded-2xl border border-yellow-600/20">
+            <div>
+              <label for="order-type-select" class="block text-xs font-bold text-royal mb-1">اختر النوع *</label>
+              <select id="order-type-select" onchange="onOrderVariantChange()" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white outline-none focus:border-yellow-600"></select>
+            </div>
+            <div>
+              <label for="order-color-select" class="block text-xs font-bold text-royal mb-1">اختر اللون *</label>
+              <select id="order-color-select" onchange="onOrderVariantChange()" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white outline-none focus:border-yellow-600"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cust-name" class="block text-xs font-bold text-royal mb-1">الاسم الكامل *</label>
+              <input type="text" id="cust-name" required placeholder="مثال: محمد أمين" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-yellow-600 bg-white" />
+            </div>
+            <div>
+              <label for="cust-phone" class="block text-xs font-bold text-royal mb-1">رقم الهاتف الجزائري *</label>
+              <input type="tel" id="cust-phone" required dir="ltr" placeholder="05 / 06 / 07 ..." class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-right outline-none focus:border-yellow-600 bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cust-wilaya" class="block text-xs font-bold text-royal mb-1">الولاية (69 ولاية) *</label>
+              <select id="cust-wilaya" required onchange="onWilayaChange()" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-yellow-600 bg-white"></select>
+            </div>
+            <div>
+              <label for="cust-commune" class="block text-xs font-bold text-royal mb-1">البلدية *</label>
+              <select id="cust-commune" required onchange="onCommuneChange()" class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-yellow-600 bg-white">
+                <option value="">-- اختر الولاية أولاً --</option>
+              </select>
+              <input type="text" id="cust-commune-manual" placeholder="اكتب اسم بلديتك هنا..." class="hidden mt-2 w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-yellow-600 bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold text-royal mb-2">نوع التوصيل *</span>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer border rounded-xl p-3 flex items-center gap-2 bg-cream has-[:checked]:border-yellow-600 has-[:checked]:bg-yellow-50 transition">
+                <input type="radio" name="deliveryType" value="home" checked onchange="calculateTotal()" class="accent-green-900" />
+                <div>
+                  <div class="text-xs font-extrabold text-royal">توصيل للمنزل</div>
+                  <div id="price-home-label" class="text-[11px] text-gray-500">حسب الولاية</div>
+                </div>
+              </label>
+              <label class="cursor-pointer border rounded-xl p-3 flex items-center gap-2 bg-cream has-[:checked]:border-yellow-600 has-[:checked]:bg-yellow-50 transition">
+                <input type="radio" name="deliveryType" value="desk" onchange="calculateTotal()" class="accent-green-900" />
+                <div>
+                  <div class="text-xs font-extrabold text-royal">للمكتب (Stop Desk)</div>
+                  <div id="price-desk-label" class="text-[11px] text-gray-500">حسب الولاية</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="cust-note" class="block text-xs font-bold text-royal mb-1">ملاحظة أو عنوان إضافي (اختياري)</label>
+            <input type="text" id="cust-note" placeholder="مثال: حي النصر، قرب المسجد" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-yellow-600 bg-white" />
+          </div>
+
+          <!-- سؤال حسابي أمني ضد الطلبات الوهمية -->
+          <div class="bg-cream border border-yellow-600/30 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="captcha-answer" class="text-xs font-extrabold text-royal">
+                🛡️ سؤال أمني: كم يساوي <span id="captcha-question" class="inline-block bg-royal text-gold-light px-2.5 py-0.5 rounded-lg mx-1 text-sm"></span> ؟
+              </label>
+              <button type="button" onclick="generateCaptcha()" class="text-[11px] font-bold text-royal underline hover:text-yellow-700">تغيير السؤال</button>
+            </div>
+            <input type="number" id="captcha-answer" required inputmode="numeric" placeholder="اكتب النتيجة هنا..." class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-sm bg-white outline-none focus:border-yellow-600" />
+          </div>
+
+          <button type="submit" id="submit-order-btn" class="w-full gold-gradient text-royal font-extrabold py-3.5 rounded-2xl text-sm sm:text-base shadow-lg hover:opacity-95 transition disabled:opacity-50 disabled:cursor-not-allowed">
+            تأكيد الطلب الآن (الدفع عند الاستلام)
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer class="bg-royal text-gray-300 border-t border-yellow-600/30 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-center space-y-4">
+      <div id="footer-logo-trigger" class="inline-flex flex-col items-center cursor-pointer select-none">
+        <span class="font-extrabold text-lg text-gold-light tracking-wide">El Bayt Déco</span>
+        <span class="text-xs text-gray-400">أناقة الديكور المنزلي في الجزائر</span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs font-bold">
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-gold-light transition">سياسة الخصوصية</button>
+        <button type="button" onclick="openLegalModal('terms')" class="hover:text-gold-light transition">شروط الاستخدام</button>
+        <button type="button" onclick="openLegalModal('return')" class="hover:text-gold-light transition">سياسة الاستبدال والاسترجاع</button>
+      </div>
+      <div class="text-[11px] text-gray-500">© 2026 El Bayt Déco - جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+
+  <!-- نافذة تكبير الصور (Lightbox) -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4">
+    <button type="button" onclick="closeLightbox()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/15 text-white font-extrabold text-lg hover:bg-white/25 transition flex items-center justify-center" aria-label="إغلاق">✕</button>
+    <span id="lightbox-counter" class="absolute top-5 right-5 bg-black/60 text-gold-light text-xs font-bold px-3 py-1 rounded-full"></span>
+
+    <div class="relative w-full max-w-4xl flex items-center justify-center">
+      <button type="button" id="lightbox-prev" onclick="stepLightbox(-1)" class="hidden absolute right-2 sm:-right-12 w-11 h-11 rounded-full bg-white/20 text-white font-extrabold text-2xl hover:bg-white/30 transition flex items-center justify-center" aria-label="السابقة">›</button>
+      <img id="lightbox-img" src="" alt="صورة مكبرة" class="max-h-[82vh] max-w-full rounded-2xl shadow-2xl object-contain" />
+      <button type="button" id="lightbox-next" onclick="stepLightbox(1)" class="hidden absolute left-2 sm:-left-12 w-11 h-11 rounded-full bg-white/20 text-white font-extrabold text-2xl hover:bg-white/30 transition flex items-center justify-center" aria-label="التالية">‹</button>
+    </div>
+
+    <div id="lightbox-thumbs" class="flex gap-2 mt-4 overflow-x-auto no-scrollbar max-w-full px-2"></div>
+  </div>
+
+  <!-- نافذة نجاح الطلب -->
+  <div id="success-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-yellow-600/30 space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center text-3xl">✓</div>
+      <h3 class="text-xl font-extrabold text-royal">تم تسجيل طلبك بنجاح!</h3>
+      <p id="success-details" class="text-sm text-gray-600 leading-relaxed"></p>
+      <div class="space-y-2 pt-2">
+        <a id="whatsapp-confirm-link" href="#" target="_blank" rel="noopener" class="block w-full bg-green-600 text-white font-bold py-3 rounded-xl text-sm hover:bg-green-700 transition">
+          إرسال نسخة من الطلب عبر واتساب (اختياري)
+        </a>
+        <button type="button" onclick="closeSuccessModal()" class="w-full bg-cream border border-gray-300 text-royal font-bold py-2.5 rounded-xl text-sm hover:bg-gray-100 transition">
+          العودة إلى المتجر
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الصفحات القانونية -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-yellow-600/30 p-6 space-y-3">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 id="legal-title" class="font-extrabold text-royal text-lg"></h3>
+        <button type="button" onclick="closeLegalModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+      </div>
+      <div id="legal-body" class="text-sm text-gray-700 leading-relaxed space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- لوحة تحكم المالك -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-yellow-600/40">
+      <div class="sticky top-0 bg-royal text-white px-5 py-3.5 flex items-center justify-between z-10">
+        <h3 class="font-extrabold text-gold-light text-base">لوحة تحكم المالك - El Bayt Déco</h3>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/10 text-white font-bold hover:bg-white/20">✕</button>
+      </div>
+
+      <div id="admin-login-screen" class="p-8 max-w-sm mx-auto text-center space-y-4">
+        <div class="text-royal font-extrabold text-lg">دخول المالك</div>
+        <input type="password" id="admin-password-input" placeholder="أدخل كلمة المرور (الافتراضية: 1234)" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm text-center outline-none focus:border-yellow-600" />
+        <button type="button" onclick="checkAdminPassword()" class="w-full gold-gradient text-royal font-extrabold py-2.5 rounded-xl text-sm shadow">دخول</button>
+      </div>
+
+      <div id="admin-panel-content" class="hidden p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap gap-2 border-b pb-3">
+          <button type="button" id="admin-tab-btn-products" onclick="switchAdminTab('products')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-royal text-gold-light border border-royal transition">المنتجات والمخزون</button>
+          <button type="button" id="admin-tab-btn-wilayas" onclick="switchAdminTab('wilayas')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream text-royal border border-gray-300 transition">أسعار التوصيل (69 ولاية)</button>
+          <button type="button" id="admin-tab-btn-orders" onclick="switchAdminTab('orders')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream text-royal border border-gray-300 transition">الطلبات الواردة</button>
+          <button type="button" id="admin-tab-btn-settings" onclick="switchAdminTab('settings')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream text-royal border border-gray-300 transition">الإعدادات</button>
+        </div>
+
+        <!-- تبويب المنتجات -->
+        <div id="tab-products" class="admin-tab space-y-4">
+          <div class="bg-cream p-4 rounded-2xl border border-yellow-600/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="prod-form-title" class="font-bold text-royal text-sm">إضافة منتج جديد</h4>
+              <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs text-red-600 font-bold underline">إلغاء التعديل</button>
+            </div>
+            <input type="hidden" id="edit-prod-id" value="" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="new-prod-name" placeholder="اسم المنتج *" class="border rounded-xl px-3 py-2 text-xs bg-white" />
+              <input type="number" id="new-prod-price" placeholder="السعر بالدج (مثال: 4500) *" class="border rounded-xl px-3 py-2 text-xs bg-white" />
+              <input type="text" id="new-prod-sizes" oninput="renderDraftStockGrid()" placeholder="الأنواع (مفصولة بفاصلة: مرآة دائرية, مرآة بيضاوية)" class="border rounded-xl px-3 py-2 text-xs bg-white" />
+              <input type="text" id="new-prod-colors" oninput="renderDraftStockGrid()" placeholder="الألوان (مفصولة بفاصلة: ابيض, اسود, خشبي بني)" class="border rounded-xl px-3 py-2 text-xs bg-white" />
+              <textarea id="new-prod-desc" rows="3" placeholder="وصف المنتج التفصيلي..." class="border rounded-xl px-3 py-2 text-xs bg-white sm:col-span-2"></textarea>
+            </div>
+
+            <!-- مخزون منفصل: كل نوع لوحده + كل لون لوحده -->
+            <div class="bg-white border border-yellow-600/30 rounded-xl p-3 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-royal">عدد القطع المتوفرة (المخزون المنفصل):</label>
+                <span class="text-[10px] text-gray-500">كل نوع لوحده وكل لون لوحده • اتركه فارغاً لعدم التحديد</span>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-extrabold text-royal mb-1.5">1. عدد كل نوع لوحده:</div>
+                <div id="draft-type-stock-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+              </div>
+
+              <div class="border-t border-gray-100 pt-2.5">
+                <div class="text-[11px] font-extrabold text-royal mb-1.5">2. عدد كل لون لوحده:</div>
+                <div id="draft-color-stock-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-dashed border-yellow-600 rounded-xl p-3 space-y-2">
+              <label class="block text-xs font-bold text-royal">صور المنتج (رفع عدة صور أو إضافة روابط مباشرة للحفاظ على الجودة الكاملة)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="file" id="new-prod-files" accept="image/*" multiple onchange="handleImageUpload(event)" class="text-xs flex-1" />
+                <div class="flex gap-1 flex-1">
+                  <input type="text" id="new-prod-img-url" placeholder="رابط صورة مباشر (مفضل للجودة العالية)" class="border rounded-lg px-2 py-1 text-xs flex-1" />
+                  <button type="button" onclick="addImageUrlToDraft()" class="bg-royal text-gold-light px-3 py-1 rounded-lg text-xs font-bold">إضافة</button>
+                </div>
+              </div>
+              <div id="draft-images-preview" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+            <button type="button" id="save-prod-btn" onclick="saveProductFromForm()" class="gold-gradient text-royal font-bold px-5 py-2 rounded-xl text-xs">+ إضافة المنتج</button>
+          </div>
+          <div id="admin-products-list" class="space-y-2"></div>
+        </div>
+
+        <!-- تبويب أسعار التوصيل (69 ولاية) -->
+        <div id="tab-wilayas" class="admin-tab hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-gray-600">عدّل أسعار التوصيل (العمود الأول للمنزل، الثاني للمكتب) ثم اضغط حفظ.</p>
+            <button type="button" onclick="saveWilayaPrices()" class="gold-gradient text-royal font-bold px-4 py-2 rounded-xl text-xs">حفظ جميع الأسعار</button>
+          </div>
+          <div class="grid grid-cols-3 text-[11px] font-bold text-royal px-2">
+            <span>الولاية (69)</span>
+            <span class="text-center">المنزل (دج)</span>
+            <span class="text-center">المكتب (دج)</span>
+          </div>
+          <div id="admin-wilayas-list" class="max-h-96 overflow-y-auto border rounded-xl divide-y"></div>
+        </div>
+
+        <!-- تبويب الطلبات الواردة -->
+        <div id="tab-orders" class="admin-tab hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-royal">الطلبات الواردة (اضغط «تأكيد» لخصم العدد من المخزون وتفعيل التنزيل الجماعي)</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="download-all-confirmed-btn" onclick="downloadAllConfirmedOrderImages()" class="bg-royal text-gold-light px-3 py-1.5 rounded-xl text-xs font-bold hover:opacity-90 transition">⬇ تنزيل صور المؤكدة (0)</button>
+              <button type="button" onclick="clearAllOrders()" class="bg-red-100 text-red-700 px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-red-200 transition">حذف جميع الطلبات</button>
+            </div>
+          </div>
+          <div id="admin-orders-list" class="space-y-2"></div>
+        </div>
+
+        <!-- تبويب الإعدادات -->
+        <div id="tab-settings" class="admin-tab hidden space-y-4 max-w-lg">
+          <div>
+            <label class="block text-xs font-bold text-royal mb-1">رقم الواتساب (مع رمز الدولة بدون +، مثال: 213555000000)</label>
+            <input type="text" id="setting-whatsapp" dir="ltr" class="w-full border rounded-xl px-3 py-2 text-xs text-right" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal mb-1">رابط Google Sheets Web App URL (اختياري)</label>
+            <input type="text" id="setting-sheets" dir="ltr" placeholder="https://script.google.com/macros/s/..." class="w-full border rounded-xl px-3 py-2 text-xs text-right" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal mb-1">معرف Facebook Pixel ID (اختياري)</label>
+            <input type="text" id="setting-pixel" dir="ltr" placeholder="123456789012345" class="w-full border rounded-xl px-3 py-2 text-xs text-right" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal mb-1">تغيير كلمة مرور لوحة التحكم</label>
+            <input type="text" id="setting-admin-pass" dir="ltr" placeholder="1234" class="w-full border rounded-xl px-3 py-2 text-xs text-right" />
+          </div>
+          <button type="button" onclick="saveStoreSettings()" class="gold-gradient text-royal font-bold px-6 py-2 rounded-xl text-xs">حفظ الإعدادات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة وتحميل صورة بوليصة الطلب -->
+  <div id="order-receipt-modal" class="hidden fixed inset-0 z-[75] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-yellow-600/30 p-4 space-y-3">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-extrabold text-royal text-sm">صورة الطلب للطباعة</h3>
+        <button type="button" onclick="closeOrderReceiptModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold hover:bg-gray-200">✕</button>
+      </div>
+      <div class="bg-cream rounded-2xl p-2 border border-yellow-600/20 flex items-center justify-center">
+        <img id="order-receipt-img" src="" alt="بوليصة الطلب" class="w-full h-auto rounded-xl shadow" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="order-receipt-download-btn" class="gold-gradient text-royal font-extrabold py-2.5 rounded-xl text-xs shadow hover:opacity-95 transition">⬇ تحميل الصورة (PNG)</button>
+        <button type="button" onclick="closeOrderReceiptModal()" class="bg-cream border border-gray-300 text-royal font-bold py-2.5 rounded-xl text-xs hover:bg-gray-100 transition">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار عائم (Toast) -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] bg-royal text-gold-light px-5 py-2.5 rounded-full text-xs font-bold shadow-xl border border-yellow-500/40"></div>
+
+  <script>
+    // ---------- مفاتيح التخزين v6 (لضمان تحميل 69 ولاية وأسعار التوصيل الجديدة فوراً) ----------
+    const KEY_PRODUCTS = 'elbayt_deco_v6_products';
+    const KEY_WILAYAS = 'elbayt_deco_v9_wilayas';
+    const KEY_SETTINGS = 'elbayt_deco_v6_settings';
+    const KEY_ORDERS = 'elbayt_deco_v7_orders';
+
+    // ---------- منتجات تجريبية أولية (مخزون منفصل للنوع وللون) ----------
+    const DEFAULT_PRODUCTS = [
+      {
+        id: '1',
+        name: 'كوافوز معلقة بمرايا LED',
+        price: 9000,
+        desc: 'كوافوز معلّقة بمرايا LED وإيطاجر في الجنب.',
+        images: [
+          'https://placehold.co/800x800/0b2b1e/d4af37?text=El+Bayt+Deco+1',
+          'https://placehold.co/800x800/123d2c/f1d279?text=El+Bayt+Deco+2'
+        ],
+        sizes: ['مرآة دائرية', 'مرآة بيضاوية'],
+        colors: ['ابيض', 'اسود', 'خشبي بني', 'خشبي باج'],
+        typeStock: {
+          'مرآة دائرية': 10,
+          'مرآة بيضاوية': 18
+        },
+        colorStock: {
+          'ابيض': 10,
+          'اسود': 12,
+          'خشبي بني': 10,
+          'خشبي باج': 12
+        }
+      },
+      {
+        id: '2',
+        name: 'مرآة ديكور جدارية ذهبية فاخرة',
+        price: 6800,
+        desc: 'مرآة جدارية بإطار معدني فاخر مقاوم للصدأ باللون الذهبي الملكي، تضيف إشراقة واتساعاً لغرفة الجلوس أو المدخل.',
+        images: [
+          'https://placehold.co/800x800/123d2c/f1d279?text=Luxury+Mirror+1'
+        ],
+        sizes: ['60x60 سم', '80x80 سم'],
+        colors: ['ذهبي ملكي', 'أسود مطفي'],
+        typeStock: { '60x60 سم': 5, '80x80 سم': 4 },
+        colorStock: { 'ذهبي ملكي': 6, 'أسود مطفي': 3 }
+      }
+    ];
+
+    // ---------- نظام 69 ولاية جزائرية مع البلديات الرئيسية ----------
+    // الأسعار: الشمال والهضاب = 1000 دج للمنزل / 800 دج للمكتب
+    // الولايات الجنوبية = 1500 دج للمنزل / 1200 دج للمكتب
+    const DEFAULT_WILAYAS = [
+      { code: '01', name: "أدرار", home: 1500, desk: 1200, communes: ["أدرار", "اقبلي", "أولف", "بودة", "فنوغيل", "إن زغمير", "أولاد أحمد تيمي", "رقان", "سالي", "السبع", "تامنطيط", "تامست", "تيمقتن", "تيت", "تسابيت", "زاوية كنتة"] },
+      { code: '02', name: "الشلف", home: 1000, desk: 800, communes: ["أبو الحسن", "عين مران", "بنايرية", "بني بوعتاب", "بني حواء", "بني راشد", "بوقادير", "بوزغاية", "بريرة", "الشطية", "الشلف", "الظهرة", "الحجاج", "الكريمية", "المرسى", "حرشون", "الهرانفة", "الأبيض مجاجة", "مصدق", "وادي الفضة", "وادي قوسين", "وادي سلي", "أولاد عباس", "أولاد بن عبد القادر", "أولاد فارس", "أم الدروع", "سنجاس", "سيدي عبد الرحمن", "سيدي عكاشة", "الصبحة", "تاجنة", "تلعصة", "تاوقريت", "تنس", "الزبوجة"] },
+      { code: '03', name: "الأغواط", home: 1500, desk: 1200, communes: ["عين ماضي", "بن ناصر بن شهرة", "العسافية", "الحويطة", "حاسي الدلاعة", "حاسي الرمل", "الخنق", "قصر الحيران", "الأغواط", "سيدي مخلوف", "تاجموت", "تاجرونة"] },
+      { code: '04', name: "أم البواقي", home: 1000, desk: 800, communes: ["عين ببوش", "عين البيضاء", "عين الديس", "عين فكرون", "عين كرشة", "عين مليلة", "عين الزيتون", "بحير الشرقي", "بريش", "بئر الشهداء", "الضلعة", "العامرية", "البلالة", "الجازية", "الفجوج بوغرارة سعودي", "الحرملية", "فكيرينة", "هنشير تومغني", "قصر الصباحي", "مسكيانة", "وادي نيني", "أولاد قاسم", "أولاد حملة", "أولاد زواي", "أم البواقي", "الرحية", "سيقوس", "سوق نعمان", "الزرق"] },
+      { code: '05', name: "باتنة", home: 1000, desk: 800, communes: ["عين جاسر", "عين التوتة", "عين ياقوت", "آريس", "باتنة", "بني فضالة الحقانية", "بولهيلات", "بومقر", "بومية", "بوزينة", "الشمرة", "شير", "جرمة", "الحاسي", "المعذر", "فسديس", "فم الطوب", "غسيرة", "القصبات", "القيقبة", "حيدوسة", "إيشمول", "إينوغيسن", "كيمل", "قصر بلزمة", "لارباع", "لازرو", "لمسان", "معافة", "منعة", "مروانة", "نقاوس", "وادي الشعبة", "وادي الماء", "وادي الطاقة", "أولاد عوف", "أولاد فاضل", "أولاد سلام", "أولاد سي سليمان", "عيون العصافير", "الرحبات", "رأس العيون", "سفيان", "سريانة", "تكوت", "تالخمت", "تاكسلانت", "تازولت", "ثنية العابد", "تيغانمين", "تيغرغار", "تيمقاد", "زانة البيضاء"] },
+      { code: '06', name: "بجاية", home: 1000, desk: 800, communes: ["أدكار", "أيت رزين", "أيت إسماعيل", "أقبو", "أكفادو", "أمالو", "أميزور", "أوقاس", "برباشة", "بجاية", "بني جليل", "بني كسيلة", "بني مليكش", "بني معوش", "بو جليل", "بوحمزة", "بوخليفة", "شلاطة", "شميني", "درقينة", "ذراع القايد", "القصر", "فناية الماثن", "فرعون", "إغيل علي", "اغرم", "كنديرة", "خراطة", "الفلاي", "مسيسنة", "مالبو", "وادي غير", "أوزلاقن", "صدوق", "سيدي عياد", "سيدي عيش", "سمعون", "سوق الاثنين", "سوق اوفلا", "تالة حمزة", "تامقرة", "تامريجت", "تاوريرت إغيل", "تاسكريوت", "تازمالت", "طيبان", "تيشي", "تيفرة", "تيمزريت", "تينبدار", "تيزي نبربر", "توجة"] },
+      { code: '07', name: "بسكرة", home: 1500, desk: 1200, communes: ["عين الناقة", "بسكرة", "برج بن عزوز", "بوشقرون", "شتمة", "الفيض", "الغروس", "الحاجب", "الحوش", "فوغالة", "خنقة سيدي ناجي", "ليشانة", "ليوة", "مشونش", "أمليلي", "أمخادمة", "المزيرعة", "أوماش", "أورلال", "سيدي عقبة", "طولقة", "زريبة الوادي"] },
+      { code: '08', name: "بشار", home: 1500, desk: 1200, communes: ["العبادلة", "بشار", "بني ونيف", "بوكايس", "عرق فراج", "القنادسة", "لحمر", "مشرع هواري بومدين", "المريجة", "موغل", "تاغيت"] },
+      { code: '09', name: "البليدة", home: 1000, desk: 800, communes: ["عين الرمانة", "بني مراد", "بني تامو", "بن خليل", "البليدة", "بوعرفة", "بوفاريك", "بوقرة", "بوعينان", "الشبلي", "الشفة", "الشريعة", "جبابرة", "العفرون", "قرواو", "حمام ملوان", "الأربعاء", "مفتاح", "موزاية", "وادي جر", "وادي العلايق", "اولاد سلامة", "أولاد يعيش", "صوحان", "الصومعة"] },
+      { code: '10', name: "البويرة", home: 1000, desk: 800, communes: ["أغبالو", "أهل القصر", "عين الحجر", "عين العلوي", "عين الترك", "عين بسام", "أيت لعزيز", "أعمر", "آث منصور", "بشلول", "بئر غبالو", "برج أوخريص", "بودربالة", "البويرة", "بوكرم", "شرفة", "الدشمية", "ديرة", "جباحية", "العجيبة", "الأسنام", "الهاشمية", "الخبوزية", "الحاكمية", "المقراني", "قرومة", "الحجرة الزرقاء", "حيزر", "حنيف", "قادرية", "الأخضرية", "أمشدالة", "معلة", "المعمورة", "مزدور", "وادي البردي", "أولاد راشد", "روراوة", "ريدان", "سحاريج", "سوق الخميس", "سور الغزلان", "تاغزوت", "تاقديت", "زبربر"] },
+      { code: '11', name: "تمنراست", home: 1500, desk: 1200, communes: ["ابلسة", "عين امقل", "أدلس", "تمنراست", "تاظروك"] },
+      { code: '12', name: "تبسة", home: 1000, desk: 800, communes: ["عين الزرقاء", "بجن", "بكارية", "بئر الذهب", "بئر مقدم", "بوخضرة", "بولحاف الدير", "الشريعة", "الكويف", "الماء الأبيض", "المريج", "المزرعة", "العقلة", "العوينات", "الحويجبات", "قريقر", "الحمامات", "مرسط", "الونزة", "أم علي", "صفصاف الوسرى", "السطح قنتيس", "تبسة", "ثليجان"] },
+      { code: '13', name: "تلمسان", home: 1000, desk: 800, communes: ["عين فتاح", "عين فزة", "عين الغرابة", "العين الكبيرة", "عين النحالة", "عين تالوت", "عين يوسف", "عمير", "لعزايل", "باب العسة", "بني بحدل", "بني بوسعيد", "بني خلاد", "بني مستر", "بني ورسوس", "بني صميل", "بني سنوس", "بن سكران", "بوحلو", "شتوان", "دار يغمراسن", "جبالة", "الفحول", "فلاوسن", "الغزوات", "حمام بوغرارة", "الحناية", "حنين", "مسيردة الفواقة", "مغنية", "المنصورة", "مرسى بن مهيدي", "ندرومة", "وادي الأخضر", "أولاد ميمون", "أولاد رياح", "الرمشي", "صبرة", "السبعة شيوخ", "سبدو", "سيدي العبدلي", "سيدي مجاهد", "السواحلية", "السواني", "سوق الثلاثاء", "تيرني بني هديل", "تيانت", "تلمسان", "زناتة"] },
+      { code: '14', name: "تيارت", home: 1000, desk: 800, communes: ["عين بوشقيف", "عين الذهب", "عين دزاريت", "عين الحديد", "عين كرمس", "شحيمة", "الدحموني", "جبيلة الرصفاء", "جيلالي بن عمار", "الفايجة", "فرندة", "قرطوفة", "مادنة", "مهدية", "مشرع الصفا", "مدريسة", "مدروسة", "مغيلة", "ملاكو", "الناظورة", "النعيمة", "وادي ليلي", "الرحوية", "سبعين", "السبت", "سيدي عبد الغني", "سيدي عبد الرحمان", "سيدي علي ملال", "سيدي بختي", "سيدي حسني", "السوقر", "تاقدمت", "تخمارت", "تيارت", "تيدة", "توسنينة"] },
+      { code: '15', name: "تيزي وزو", home: 1000, desk: 800, communes: ["أبي يوسف", "أغريب", "أقني قغران", "عين الحمام", "عين الزاوية", "أيت عقواشة", "أيت بوادو", "أيت بومهدي", "أيت خليلي", "أيت يحي موسى", "أيت عيسى ميمون", "أيت شافع", "أيت محمود", "أيت أومالو", "أيت تودرت", "أيت يحيى", "اقبيل", "أقرو", "أسي يوسف", "عزازقة", "أزفون", "بني زمنزار", "بني عيسي", "بني دوالة", "بني يني", "بني زيكي", "بوغني", "بوجيمة", "بونوح", "بوزقن", "ذراع بن خدة", "ذراع الميزان", "فريحة", "فريقات", "إبودرارن", "إيجار", "إفرحونان", "إيفيغاء", "إفليسن", "إيليلتن", "إيلولة أومالو", "إمسوحال", "إيرجن", "الأربعاء ناث إيراثن", "مكيرة", "معاتقة", "ماكودة", "مشطراس", "مقلع", "ميزرانة", "واسيف", "واضية", "واقنون", "سيدي نعمان", "صوامع", "سوق الاثنين", "تادمايت", "تيقزيرت", "تيميزار", "تيرمتين", "تيزي نثلاثة", "تيزي غنيف", "تيزي وزو", "تيزي راشد", "إعكورن", "يطافن", "زكري"] },
+      { code: '16', name: "الجزائر", home: 1000, desk: 800, communes: ["عين بنيان", "عين طاية", "الجزائر الوسطى", "باب الوادي", "باب الزوار", "بابا حسن", "باش جراح", "براقي", "ابن عكنون", "بني مسوس", "بئر مراد رايس", "بئر توتة", "بئر خادم", "بولوغين بن زيري", "برج البحري", "برج الكيفان", "بوروبة", "بوزريعة", "القصبة", "الشراقة", "الدار البيضاء", "دالي ابراهيم", "جسر قسنطينة", "الدويرة", "الدرارية", "العاشور", "الابيار", "الحراش", "المدنية", "المغارية", "المرسى", "المرادية", "الحمامات", "هراوة", "حسين داي", "حيدرة", "الخرايسية", "القبة", "الكاليتوس", "المعالمة", "محمد بلوزداد", "المحمدية", "وادي قريش", "وادي السمار", "اولاد شبل", "اولاد فايت", "الرحمانية", "الرايس حميدو", "رغاية", "الرويبة", "السحاولة", "سيدي امحمد", "سيدي موسى", "سويدانية", "سطاوالي", "تسالة المرجة", "زرالدة"] },
+      { code: '17', name: "الجلفة", home: 1000, desk: 800, communes: ["عين الشهداء", "عين الإبل", "عين معبد", "بن يعقوب", "الشارف", "دار الشيوخ", "الجلفة", "الدويس", "القديد", "الإدريسية", "حاسي بحبح", "حاسي العش", "المليليحة", "المجبارة", "سيدي بايزيد", "تعظميت", "زعفران", "زكار"] },
+      { code: '18', name: "جيجل", home: 1000, desk: 800, communes: ["برج الطهر", "بودريعة بني ياجيس", "بوراوي بلهادف", "بوسيف أولاد عسكر", "الشحنة", "الشقفة", "الجمعة بني حبيبي", "جيملة", "العنصر", "العوانة", "القنار نشفي", "الميلية", "الامير عبد القادر", "أراقن سويسي", "غبالة", "جيجل", "قاوس", "خيري واد عجول", "وجانة", "أولاد رابح", "أولاد يحيى خدروش", "سلمى بن زيادة", "السطارة", "سيدي عبد العزيز", "سيدي معروف", "الطاهير", "تاكسنة", "زيامة منصورية"] },
+      { code: '19', name: "سطيف", home: 1000, desk: 800, communes: ["عين عباسة", "عين أرنات", "عين أزال", "عين الكبيرة", "عين الحجر", "عين ولمان", "عين لقراج", "عين الروى", "عين السبت", "أيت نوال مزادة", "ايت تيزي", "عموشة", "بابور", "بازر سكرة", "بيضاء برج", "بلاعة", "بني شبانة", "بني فودة", "بني ورتيلان", "بني وسين", "بني عزيز", "بني موحلي", "بئر حدادة", "بئر العرش", "بوعنداس", "بوقاعة", "بوسلام", "بوطالب", "الدهامشة", "جميلة", "ذراع قبيلة", "العلمة", "أوريسيا", "الولجة", "قلال", "قلتة زرقاء", "قنزات", "قجال", "حمام السخنة", "الحامة", "حمام قرقور", "حربيل", "قصر الابطال", "معاوية", "ماوكلان", "مزلوق", "واد البارد", "أولاد عدوان", "أولاد صابر", "أولاد سي أحمد", "أولاد تبان", "الرصفة", "صالح باي", "سرج الغول", "سطيف", "تاشودة", "تالة إيفاسن", "الطاية", "التلة", "تيزي نبشار"] },
+      { code: '20', name: "سعيدة", home: 1000, desk: 800, communes: ["عين الحجر", "عين السخونة", "عين السلطان", "دوي ثابت", "الحساسنة", "هونت", "المعمورة", "مولاي العربي", "أولاد إبراهيم", "أولاد خالد", "سعيدة", "سيدي احمد", "سيدي عمر", "سيدي بوبكر", "تيرسين", "يوب"] },
+      { code: '21', name: "سكيكدة", home: 1000, desk: 800, communes: ["عين بوزيان", "عين شرشار", "عين قشرة", "عين زويت", "عزابة", "بكوش لخضر", "بن عزوز", "بني بشير", "بني ولبان", "بني زيد", "بين الويدان", "بوشطاطة", "الشرايع", "القل", "جندل سعدي محمد", "الحروش", "الغدير", "الحدائق", "المرسى", "مجاز الدشيش", "السبت", "فلفلة", "حمادي كرومة", "قنواع", "الكركرة", "خناق مايو", "وادي الزهور", "الولجة بولبلوط", "أولاد عطية", "أولاد حبابة", "أم الطوب", "رمضان جمال", "صالح بو الشعور", "سيدي مزغيش", "سكيكدة", "تمالوس", "زردازة", "الزيتونة"] },
+      { code: '22', name: "سيدي بلعباس", home: 1000, desk: 800, communes: ["عين البرد", "عين قادة", "عين الثريد", "عين تندمين", "عين أدن", "العمارنة", "بضرابين المقراني", "بلعربي", "بن باديس", "بن عشيبة شلية", "بئر الحمام", "بوجبهة البرج", "بوخنفيس", "شيطوان البلايلة", "الضاية", "الحصيبة", "حاسي دحو", "حاسي زهانة", "لمطار", "مسيد", "مكدرة", "مرحوم", "مرين", "مزاورو", "مصطفى بن ابراهيم", "مولاي سليسن", "وادي السبع", "وادي سفيون", "وادي تاوريرة", "راس الماء", "رجم دموش", "السهالة الثورة", "سفيزف", "سيدي علي بن يوب", "سيدي علي بوسيدي", "سيدي بلعباس", "سيدي ابراهيم", "سيدي شعيب", "سيدي دحو الزاير", "سيدي حمادوش", "سيدي خالد", "سيدي لحسن", "سيدي يعقوب", "طابية", "تاودموت", "تفسور", "تغاليمت", "تلاغ", "تنيرة", "تسالة", "تلموني", "زروالة"] },
+      { code: '23', name: "عنابة", home: 1000, desk: 800, communes: ["عين الباردة", "عنابة", "برحال", "شطايبي", "الشرفة", "البوني", "العلمة", "الحجار", "واد العنب", "سرايدي", "سيدي عمار", "التريعات"] },
+      { code: '24', name: "قالمة", home: 1000, desk: 800, communes: ["عين بن بيضاء", "عين العربي", "عين مخلوف", "عين رقادة", "عين صندل", "بلخير", "بن جراح", "بني مزلين", "برج صباط", "بوحشانة", "بوحمدان", "بوعاتي محمود", "بوشقوف", "بومهرة أحمد", "الدهوارة", "جبالة الخميسي", "الفجوج", "قلعة بوصبع", "قالمة", "حمام دباغ", "حمام النبايل", "هيليوبوليس", "هواري بومدين", "لخزارة", "مجاز عمار", "مجاز الصفاء", "نشماية", "وادي الشحم", "وادي فراغة", "وادي الزناتي", "رأس العقبة", "الركنية", "سلاوة عنونة", "تاملوكة"] },
+      { code: '25', name: "قسنطينة", home: 1000, desk: 800, communes: ["عين عبيد", "عين السمارة", "ابن باديس", "بني حميدان", "قسنطينة", "ديدوش مراد", "الخروب", "حامة بوزيان", "ابن زياد", "بوجريو مسعود", "أولاد رحمون", "زيغود يوسف"] },
+      { code: '26', name: "المدية", home: 1000, desk: 800, communes: ["العيساوية", "بعطة", "بن شكاو", "بني سليمان", "البرواقية", "بئر بن عابد", "بوعيشون", "بوشراحيل", "بوسكن", "جواب", "ذراع السمار", "العزيزية", "القلب الكبير", "الحمدانية", "الحوضان", "العمارية", "حناشة", "خمس جوامع", "مغراوة", "المدية", "مجبر", "مزغنة", "ميهوب", "وامري", "وادي حربيل", "أولاد بوعشرة", "أولاد إبراهيم", "أولاد ذايد", "وزرة", "الربعية", "سدراية", "سغوان", "سي المحجوب", "سيدي نعمان", "سيدي الربيع", "سيدي زهار", "سيدي زيان", "السواقي", "تابلاط", "تمزقيدة", "تيزي مهدي", "الدواير", "الزبيرية"] },
+      { code: '27', name: "مستغانم", home: 1000, desk: 800, communes: ["عشعاشة", "عين بودينار", "عين نويسي", "عين سيدي الشريف", "عين تادلس", "بن عبد المالك رمضان", "بوقيراط", "فرناقة", "حجاج", "حاسي ماماش", "الحسيان (بني ياحي", "خضرة", "خير الدين", "منصورة", "مزغران", "ماسرة", "مستغانم", "نكمارية", "وادي الخير", "أولاد بوغالم", "أولاد مع الله", "صفصاف", "صيادة", "سيدي علي", "سيدي بلعطار", "سيدي لخضر", "سيرات", "السوافلية", "سور", "ستيدية", "تزقايت", "الطواهرية"] },
+      { code: '28', name: "المسيلة", home: 1000, desk: 800, communes: ["عين الحجل", "عين الخضراء", "بلعايبة", "بني يلمان", "برهوم", "بوطي السايح", "الشلال", "الدهاهنة", "حمام الضلعة", "خطوطي سد الجير", "المسيلة", "المطارفة", "المعاضيد", "المعاريف", "مقرة", "ونوغة", "أولاد عدي القبالة", "أولاد دراج", "أولاد ماضي", "أولاد منصور", "سيدي عيسى", "سيدي هجرس", "السوامع", "تارمونت"] },
+      { code: '29', name: "معسكر", home: 1000, desk: 800, communes: ["عين فارس", "عين فكان", "عين فراح", "عين أفرص", "العلايمية", "عوف", "بنيان", "بوهني", "بوحنيفية", "الشرفاء", "البرج", "القعدة", "الغمري", "القطنة", "الحشم", "القرط", "المأمونية", "المنور", "فراقيق", "فروحة", "غروس", "غريس", "قرجوم", "حسين", "خلوية", "ماقضة", "ماوسة", "معسكر", "المطمور", "مقطع الدوز", "المحمدية", "نسمط", "عقاز", "وادي الأبطال", "وادي التاغية", "رأس عين عميروش", "سجرارة", "السهايلية", "سيدي عبد الجبار", "سيدي عبد المومن", "سيدي بوسعيد", "سيدي قادة", "سيق", "تيغنيف", "تيزي", "زهانة", "زلامطة"] },
+      { code: '30', name: "ورقلة", home: 1500, desk: 1200, communes: ["عين البيضاء", "البرمة", "حاسي بن عبد الله", "حاسي مسعود", "انقوسة", "ورقلة", "الرويسات", "سيدي خويلد"] },
+      { code: '31', name: "وهران", home: 1000, desk: 800, communes: ["عين البية", "عين الكرمة", "عين الترك", "أرزيو", "بن فريحة", "بطيوة", "بئر الجير", "بوفاتيس", "بوسفر", "بوتليليس", "العنصر", "البراية", "الكرمة", "السانية", "قديل", "حاسي بن عقبة", "حاسي بونيف", "حاسي مفسوخ", "مرسى الحجاج", "المرسى الكبير", "مسرغين", "وهران", "وادي تليلات", "سيدي بن يبقى", "سيدي الشحمي", "طفراوي"] },
+      { code: '32', name: "البيض", home: 1500, desk: 1200, communes: ["بوعلام", "بوقطب", "بريزينة", "الشقيق", "البيض", "الخيثر", "الغاسول", "الكاف الأحمر", "كراكدة", "روقاصة", "سيدي عمر", "سيدي سليمان", "سيدي طيفور", "استيتن", "توسمولين"] },
+      { code: '33', name: "إليزي", home: 1500, desk: 1200, communes: ["برج عمر إدريس", "دبداب", "إليزي", "إن أمناس"] },
+      { code: '34', name: "برج بوعريريج", home: 1000, desk: 800, communes: ["عين تاغروت", "عين تسرة", "بليمور", "بن داود", "بئر قاصد علي", "برج بوعريريج", "برج الغدير", "برج زمورة", "القلة", "جعافرة", "الياشير", "العناصر", "العش", "المهير", "الماين", "الحمادية", "غيلاسة", "حرازة", "حسناوة", "خليل", "القصور", "المنصورة", "مجانة", "أولاد أبراهم", "أولاد دحمان", "أولاد سيدي ابراهيم", "الرابطة", "رأس الوادي", "سيدي أمبارك", "تقلعيت", "تسامرت", "تفرق", "ثنية النصر", "تيكستار"] },
+      { code: '35', name: "بومرداس", home: 1000, desk: 800, communes: ["أعفير", "عمال", "بغلية", "بن شود", "بني عمران", "برج منايل", "بودواو", "بودواو البحري", "بومرداس", "بوزقزة قدارة", "شعبة العامر", "قورصو", "دلس", "جنات", "الخروبة", "حمادي", "يسر", "خميس الخشنة", "الاربعطاش", "لقاطة", "الناصرية", "أولاد عيسى", "أولاد هداج", "أولاد موسى", "سي مصطفى", "سيدي داود", "سوق الحد", "تاورقة", "الثنية", "تيجلابين", "تيمزريت", "زموري"] },
+      { code: '36', name: "الطارف", home: 1000, desk: 800, communes: ["عين العسل", "عين الكرمة", "عصفور", "بن مهيدي", "بريحان", "البسباس", "بوقوس", "بوحجار", "بوثلجة", "شبيطة مختار", "الشافية", "شحاني", "الذرعان", "الشط", "العيون", "القالة", "الطارف", "حمام بني صالح", "بحيرة الطيور", "وادي الزيتون", "رمل السوق", "السوارخ", "زريزر", "الزيتونة"] },
+      { code: '37', name: "تندوف", home: 1500, desk: 1200, communes: ["أم العسل", "تندوف"] },
+      { code: '38', name: "تيسمسيلت", home: 1000, desk: 800, communes: ["عماري", "بني شعيب", "بني لحسن", "برج بونعامة", "برج الأمير عبد القادر", "بوقائد", "خميستي", "الأربعاء", "لرجام", "العيون", "الأزهرية", "المعاصم", "الملعب", "أولاد بسام", "سيدي عابد", "سيدي بوتوشنت", "سيدي العنتري", "سيدي سليمان", "تملاحت", "ثنية الاحد", "تيسمسيلت", "اليوسفية"] },
+      { code: '39', name: "الوادي", home: 1500, desk: 1200, communes: ["البياضة", "بن قشة", "الدبيلة", "دوار الماء", "العقلة", "الوادي", "قمار", "الحمراية", "حساني عبد الكريم", "حاسي خليفة", "كوينين", "المقرن", "اميه وانسة", "النخلة", "وادي العلندة", "ورماس", "الرقيبة", "الرباح", "سيدي عون", "تغزوت", "الطالب العربي", "الطريفاوي"] },
+      { code: '40', name: "خنشلة", home: 1000, desk: 800, communes: ["عين الطويلة", "بابار", "بغاي", "بوحمامة", "ششار", "شلية", "جلال", "الحامة", "المحمل", "الولجة", "انسيغة", "قايس", "خنشلة", "خيران", "مصارة", "متوسة", "أولاد رشاش", "الرميلة", "طامزة", "تاوزيانت", "يابوس"] },
+      { code: '41', name: "سوق أهراس", home: 1000, desk: 800, communes: ["عين سلطان", "عين الزانة", "بئر بوحوش", "الدريعة", "الحدادة", "الحنانشة", "الخضارة", "خميسة", "مداوروش", "المشروحة", "المراهنة", "وادي الكبريت", "ويلان", "أولاد إدريس", "أولاد مومن", "أم العظايم", "الراقوبة", "سافل الويدان", "سدراتة", "سيدي فرج", "سوق أهراس", "تاورة", "ترقالت", "تيفاش", "الزعرورية", "الزوابي"] },
+      { code: '42', name: "تيبازة", home: 1000, desk: 800, communes: ["أغبال", "أحمر العين", "عين تاقورايت", "الحطاطبة", "بني ميلك", "بوهارون", "بواسماعيل", "بورقيقة", "الشعيبة", "شرشال", "الداموس", "دواودة", "فوكة", "قوراية", "حجوط", "حجرة النص", "خميستي", "القليعة", "الأرهاط", "مناصر", "مراد", "مسلمون", "الناظور", "سيدي غيلاس", "سيدي راشد", "سيدي سميان", "سيدي عامر", "تيبازة"] },
+      { code: '43', name: "ميلة", home: 1000, desk: 800, communes: ["أحمد راشدي", "عين البيضاء أحريش", "عين الملوك", "عين التين", "اعميرة اراس", "بن يحي عبد الرحمن", "بوحاتم", "شلغوم العيد", "الشيقارة", "دراحي بوصلاح", "العياضي برباس", "مشيرة", "فرجيوة", "القرارم قوقة", "حمالة", "ميلة", "مينار زارزة", "وادي العثمانية", "وادي النجاء", "وادي سقان", "أولاد اخلوف", "الرواشد", "سيدي خليفة", "سيدي مروان", "تاجنانت", "تسدان حدادة", "تسالة لمطاعي", "التلاغمة", "ترعي باينان", "تيبرقنت", "يحي بني قشة", "زغاية"] },
+      { code: '44', name: "عين الدفلى", home: 1000, desk: 800, communes: ["عين البنيان", "عين بويحيى", "عين الدفلى", "عين الاشياخ", "عين السلطان", "عين التركي", "عريب", "بطحية", "بلعاص", "بن علال", "بئر ولد خليفة", "بربوش", "برج الأمير خالد", "بومدفع", "بوراشد", "جليدة", "جمعة أولاد الشيخ", "جندل", "العبادية", "العامرة", "العطاف", "الماين", "حمام ريغة", "الحسانية", "الحسينية", "خميس مليانة", "المخاطرية", "مليانة", "وادي الشرفاء", "واد الجمعة", "الروينة", "سيدي الأخضر", "تاشتة زقاغة", "طارق بن زياد", "تبركانين", "زدين"] },
+      { code: '45', name: "النعامة", home: 1500, desk: 1200, communes: ["عين بن خليل", "عين الصفراء", "عسلة", "جنين بورزق", "البيوض", "القصدير", "مكمن بن عمار", "المشرية", "مغرار", "النعامة", "سفيسيفة", "تيوت"] },
+      { code: '46', name: "عين تموشنت", home: 1000, desk: 800, communes: ["أغلال", "عين الأربعاء", "عين الكيحل", "عين تموشنت", "عين الطلبة", "عقب الليل", "بني صاف", "بوزجار", "شعبة اللحم", "شنتوف", "العامرية", "المالح", "المساعيد", "الأمير عبد القادر", "حمام بوحجر", "الحساسنة", "حاسي الغلة", "وادي برقش", "وادي الصباح", "أولاد بوجمعة", "أولاد الكيحل", "ولهاصة الغرابة", "سيدي بن عدة", "سيدي بومدين", "سيدي ورياش", "سيدي صافي", "تامزورة", "تارقة"] },
+      { code: '47', name: "غرداية", home: 1500, desk: 1200, communes: ["بريان", "بونورة", "ضاية بن ضحوة", "العطف", "القرارة", "غرداية", "المنصورة", "متليلي", "سبسب", "زلفانة"] },
+      { code: '48', name: "غليزان", home: 1000, desk: 800, communes: ["عين الرحمة", "عين طارق", "عمي موسى", "بلعسل بوزقزة", "بن داود", "بني درقن", "بني زنطيس", "دار بن عبد الله", "جديوية", "الحمادنة", "الحاسي", "الولجة", "القطار", "المطمر", "حد الشكالة", "حمري", "القلعة", "لحلاف", "مازونة", "مديونة", "منداس", "مرجة سيدي عابد", "واريزان", "وادي الجمعة", "وادي السلام", "وادي رهيو", "أولاد يعيش", "أولاد سيدي الميهوب", "الرمكة", "غليزان", "سيدي خطاب", "سيدي لزرق", "سيدي أمحمد بن علي", "سيدي امحمد بن عودة", "سيدي سعادة", "سوق الحد", "يلل", "زمورة"] },
+      { code: '49', name: "تيميمون", home: 1500, desk: 1200, communes: ["أوقروت", "شروين", "دلدول", "قصر قدور", "المطارفة", "أولاد عيسى", "أولاد السعيد", "طالمين", "تيميمون", "تنركوك"] },
+      { code: '50', name: "برج باجي مختار", home: 1500, desk: 1200, communes: ["برج باجي مختار", "تيمياوين"] },
+      { code: '51', name: "أولاد جلال", home: 1500, desk: 1200, communes: ["بسباس", "الشعيبة", "الدوسن", "أولاد جلال", "رأس الميعاد", "سيدي خالد"] },
+      { code: '52', name: "بني عباس", home: 1500, desk: 1200, communes: ["تبلبالة", "بني عباس", "بن يخلف", "الواتة", "إقلي", "كرزاز", "القصابي", "أولاد خضير", "تامترت", "تيمودي"] },
+      { code: '53', name: "إن صالح", home: 1500, desk: 1200, communes: ["إن صالح", "فقارة الزوى", "إينغر"] },
+      { code: '54', name: "عين قزام", home: 1500, desk: 1200, communes: ["عين قزام", "تين زواتين"] },
+      { code: '55', name: "توقرت", home: 1500, desk: 1200, communes: ["بن ناصر", "بلدة اعمر", "العالية", "الحجيرة", "المنقر", "المقارين", "النزلة", "سيدي سليمان", "الطيبات", "تبسبست", "تماسين", "تقرت", "الزاوية العابدية"] },
+      { code: '56', name: "جانت", home: 1500, desk: 1200, communes: ["برج الحواس", "جانت"] },
+      { code: '57', name: "المغير", home: 1500, desk: 1200, communes: ["جامعة", "المغير", "المرارة", "أم الطيور", "سيدي عمران", "سيدي خليل", "سطيل", "تندلة"] },
+      { code: '58', name: "المنيعة", home: 1500, desk: 1200, communes: ["المنيعة", "حاسي الفحل", "حاسي القارة"] },
+      { code: '59', name: "آفلو", home: 1500, desk: 1200, communes: ["آفلو", "عين سيدي علي", "بريدة", "البيضاء", "الغيشة", "قلتة سيدي سعد", "الحاج المشري", "وادي مزي", "وادي مرة", "سبقاق", "سيدي بوزيد", "تاويالة"] },
+      { code: '60', name: "بريكة", home: 1000, desk: 800, communes: ["عبد القادر عزيل", "بريكة", "بيطام", "الجزار", "امدوكال", "أولاد عمار", "سقانة", "تيلاطو"] },
+      { code: '61', name: "القنطرة", home: 1500, desk: 1200, communes: ["عين زعطوط", "البرانيس", "جمورة", "القنطرة", "الوطاية"] },
+      { code: '62', name: "بئر العاتر", home: 1000, desk: 800, communes: ["بئر العاتر", "العقلة المالحة", "فركان", "نقرين"] },
+      { code: '63', name: "العريشة", home: 1500, desk: 1200, communes: ["البويهي", "العريشة", "القور", "سيدي الجيلالي"] },
+      { code: '64', name: "قصر الشلالة", home: 1000, desk: 800, communes: ["بوقرة", "حمادية", "قصر الشلالة", "الرشايقة", "سرقين", "زمالة الأمير عبد القادر"] },
+      { code: '65', name: "عين وسارة", home: 1000, desk: 800, communes: ["عين فقة", "عين وسارة", "بنهار", "البيرين", "بويرة الأحدب", "الخميس", "قرنيني", "حد الصحاري", "حاسي فدول", "سيدي لعجال"] },
+      { code: '66', name: "مسعد", home: 1500, desk: 1200, communes: ["عمورة", "دلدول", "فيض البطمة", "قطارة", "مسعد", "أم العظام", "سد رحال", "سلمانة"] },
+      { code: '67', name: "قصر البخاري", home: 1000, desk: 800, communes: ["عين بوسيف", "عين القصير", "عزيز", "بوغار", "البواعيش", "بوغزول", "الشهبونية", "شلالة العذاورة", "شنيقل", "دراق", "العوينات", "الكاف الأخضر", "قصر البخاري", "المفاتحة", "أولاد عنتر", "أولاد معرف", "أولاد هلال", "أم الجليل", "السانق", "سيدي دمد", "تافراوت"] },
+      { code: '68', name: "بوسعادة", home: 1000, desk: 800, communes: ["عين الملح", "عين فارس", "عين الريش", "بن سرور", "بنزوه", "بئر الفضة", "بوسعادة", "جبل مساعد", "الهامل", "الحوامد", "الخبانة", "امسيف", "امجدل", "مناعة", "محمد بوضياف", "أولاد سيدي إبراهيم", "أولاد سليمان", "ولتام", "سيدي عامر", "سيدي امحمد", "سليم", "تامسة", "الزرزور"] },
+      { code: '69', name: "الأبيض سيدي الشيخ", home: 1500, desk: 1200, communes: ["عين العراك", "أربوات", "بوسمغون", "الشلالة", "البنود", "المحرة", "الأبيض سيدي الشيخ"] }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      whatsapp: '213555000000',
+      sheetsUrl: '',
+      pixelId: '',
+      adminPass: '1234'
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let products = loadJSON(KEY_PRODUCTS, DEFAULT_PRODUCTS);
+    let storedWilayas = loadJSON(KEY_WILAYAS, null);
+    let wilayas = (Array.isArray(storedWilayas) && storedWilayas.length === 69) ? storedWilayas : DEFAULT_WILAYAS;
+    let settings = { ...DEFAULT_SETTINGS, ...loadJSON(KEY_SETTINGS, DEFAULT_SETTINGS) };
+    let orders = loadJSON(KEY_ORDERS, []);
+
+    let currentOrder = {
+      productId: products[0] ? products[0].id : '',
+      size: '',
+      color: '',
+      qty: 1
+    };
+
+    let landingProduct = null;
+    let landingImgIndex = 0;
+    let draftImages = [];
+    let draftTypeStock = {};
+    let draftColorStock = {};
+    let logoClicks = 0;
+    let logoClickTimer = null;
+
+    let lightboxImages = [];
+    let lightboxIndex = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function getMainImg(p) {
+      return (p && Array.isArray(p.images) && p.images.length) ? p.images[0] : 'https://placehold.co/800x800/0b2b1e/d4af37?text=El+Bayt+Deco';
+    }
+
+    // ---------- دوال المخزون المنفصل (كل نوع لوحده + كل لون لوحده) ----------
+    function getTypeStock(product, typeName) {
+      if (!product || !product.typeStock || typeof product.typeStock !== 'object') return null;
+      const key = (typeName || 'قياسي').trim();
+      if (Object.prototype.hasOwnProperty.call(product.typeStock, key)) {
+        const val = Number(product.typeStock[key]);
+        return isNaN(val) ? null : Math.max(0, val);
+      }
+      return null;
+    }
+
+    function getColorStock(product, colorName) {
+      if (!product || !product.colorStock || typeof product.colorStock !== 'object') return null;
+      const key = (colorName || 'قياسي').trim();
+      if (Object.prototype.hasOwnProperty.call(product.colorStock, key)) {
+        const val = Number(product.colorStock[key]);
+        return isNaN(val) ? null : Math.max(0, val);
+      }
+      return null;
+    }
+
+    function getMaxAllowedQty(product, typeName, colorName) {
+      const ts = typeName ? getTypeStock(product, typeName) : null;
+      const cs = colorName ? getColorStock(product, colorName) : null;
+      if (ts !== null && cs !== null) return Math.min(ts, cs);
+      if (ts !== null) return ts;
+      if (cs !== null) return cs;
+      return null;
+    }
+
+    // ---------- نافذة تكبير الصور (Lightbox) ----------
+    function openLightbox(images, startIndex = 0) {
+      if (!Array.isArray(images) || !images.length) return;
+      lightboxImages = images;
+      lightboxIndex = startIndex;
+      renderLightbox();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLightboxFromLanding() {
+      if (!landingProduct) return;
+      const imgs = (landingProduct.images && landingProduct.images.length) ? landingProduct.images : [getMainImg(landingProduct)];
+      openLightbox(imgs, landingImgIndex);
+    }
+
+    function openLightboxForCurrentProduct() {
+      const p = products.find((item) => String(item.id) === String(currentOrder.productId)) || products[0];
+      if (!p) return;
+      const imgs = (p.images && p.images.length) ? p.images : [getMainImg(p)];
+      openLightbox(imgs, 0);
+    }
+
+    function renderLightbox() {
+      if (!lightboxImages.length) return;
+      if (lightboxIndex < 0) lightboxIndex = lightboxImages.length - 1;
+      if (lightboxIndex >= lightboxImages.length) lightboxIndex = 0;
+
+      document.getElementById('lightbox-img').src = lightboxImages[lightboxIndex];
+      document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+
+      const showNav = lightboxImages.length > 1;
+      document.getElementById('lightbox-prev').classList.toggle('hidden', !showNav);
+      document.getElementById('lightbox-next').classList.toggle('hidden', !showNav);
+
+      document.getElementById('lightbox-thumbs').innerHTML = showNav ? lightboxImages.map((src, i) => `
+        <img src="${src}" onclick="lightboxIndex=${i};renderLightbox();" class="w-14 h-14 rounded-lg object-cover border-2 cursor-pointer transition ${i === lightboxIndex ? 'border-yellow-400 opacity-100' : 'border-transparent opacity-60 hover:opacity-100'}" />
+      `).join('') : '';
+    }
+
+    function stepLightbox(delta) {
+      lightboxIndex += delta;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox-modal');
+      if (lb && !lb.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(1);
+        if (e.key === 'ArrowRight') stepLightbox(-1);
+      }
+    });
+
+    // ---------- تهيئة Facebook Pixel ----------
+    function initFacebookPixel() {
+      const pid = (settings.pixelId || '').trim();
+      if (!pid || window._fbPixelInitialized) return;
+      try {
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', pid);
+        window.fbq('track', 'PageView');
+        window._fbPixelInitialized = true;
+      } catch (e) {}
+    }
+
+    // ---------- نظام التوجيه ----------
+    function getRequestedProductId() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = params.get('p');
+        if (fromQuery) return fromQuery;
+      } catch (e) {}
+      const hash = window.location.hash || '';
+      const match = hash.match(/[#&?]p=([^&]+)/);
+      return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    function getProductLandingUrl(id) {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      return `${base}?p=${encodeURIComponent(id)}`;
+    }
+
+    function copyTextToClipboard(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function copyProductLink(id) {
+      const url = getProductLandingUrl(id);
+      if (copyTextToClipboard(url)) {
+        showToast('تم نسخ رابط صفحة الهبوط بنجاح!');
+      } else {
+        showToast(url);
+      }
+    }
+
+    function populateOrderVariantSelects(p) {
+      const typeSel = document.getElementById('order-type-select');
+      const colorSel = document.getElementById('order-color-select');
+      if (!p) return;
+
+      const types = (p.sizes && p.sizes.length) ? p.sizes : ['قياسي'];
+      const colors = (p.colors && p.colors.length) ? p.colors : ['قياسي'];
+
+      typeSel.innerHTML = (p.sizes && p.sizes.length)
+        ? '<option value="">-- اختر النوع --</option>' + types.map((t) => `<option value="${t}">${t}</option>`).join('')
+        : '<option value="قياسي">قياسي</option>';
+
+      colorSel.innerHTML = (p.colors && p.colors.length)
+        ? '<option value="">-- اختر اللون --</option>' + colors.map((c) => `<option value="${c}">${c}</option>`).join('')
+        : '<option value="قياسي">قياسي</option>';
+
+      if (currentOrder.size && types.includes(currentOrder.size)) {
+        typeSel.value = currentOrder.size;
+      } else {
+        typeSel.value = (p.sizes && p.sizes.length) ? '' : 'قياسي';
+        currentOrder.size = typeSel.value;
+      }
+
+      if (currentOrder.color && colors.includes(currentOrder.color)) {
+        colorSel.value = currentOrder.color;
+      } else {
+        colorSel.value = (p.colors && p.colors.length) ? '' : 'قياسي';
+        currentOrder.color = colorSel.value;
+      }
+    }
+
+    function onOrderVariantChange() {
+      currentOrder.size = document.getElementById('order-type-select').value;
+      currentOrder.color = document.getElementById('order-color-select').value;
+      currentOrder.qty = 1;
+      updateOrderSummaryUI();
+    }
+
+    function openProductLanding(id, pushState = true) {
+      const p = products.find((item) => String(item.id) === String(id));
+      if (!p) {
+        navigateToHome();
+        return;
+      }
+      landingProduct = p;
+      landingImgIndex = 0;
+
+      currentOrder.productId = p.id;
+      currentOrder.size = (p.sizes && p.sizes.length) ? '' : 'قياسي';
+      currentOrder.color = (p.colors && p.colors.length) ? '' : 'قياسي';
+      currentOrder.qty = 1;
+
+      if (pushState) {
+        try {
+          window.history.pushState({ p: p.id }, '', `?p=${encodeURIComponent(p.id)}`);
+        } catch (e) {
+          window.location.hash = `p=${encodeURIComponent(p.id)}`;
+        }
+      }
+
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('product-landing-view').classList.remove('hidden');
+      document.getElementById('header-back-btn').classList.remove('hidden');
+      document.getElementById('header-products-link').classList.add('hidden');
+
+      document.title = `${p.name} | El Bayt Déco`;
+      document.getElementById('lp-title').textContent = p.name;
+      document.getElementById('lp-price').textContent = `${Number(p.price).toLocaleString('ar-DZ')} دج`;
+      document.getElementById('lp-desc').textContent = p.desc || 'منتج ديكور منزلي فاخر من El Bayt Déco.';
+
+      renderLandingGallery();
+      populateOrderVariantSelects(p);
+      updateOrderSummaryUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (typeof window.fbq === 'function') {
+        try {
+          window.fbq('track', 'ViewContent', {
+            content_ids: [String(p.id)],
+            content_name: p.name,
+            content_type: 'product',
+            value: Number(p.price),
+            currency: 'DZD'
+          });
+        } catch (e) {}
+      }
+    }
+
+    function navigateToHome(event) {
+      if (event) event.preventDefault();
+      landingProduct = null;
+      try {
+        window.history.pushState({}, '', window.location.pathname);
+      } catch (e) {
+        if (window.location.hash.includes('p=')) window.location.hash = '';
+      }
+      document.getElementById('product-landing-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      document.getElementById('header-back-btn').classList.add('hidden');
+      document.getElementById('header-products-link').classList.remove('hidden');
+      document.title = 'El Bayt Déco | ديكورات منزلية فاخرة';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderLandingGallery() {
+      if (!landingProduct) return;
+      const imgs = (landingProduct.images && landingProduct.images.length) ? landingProduct.images : [getMainImg(landingProduct)];
+      if (landingImgIndex < 0) landingImgIndex = imgs.length - 1;
+      if (landingImgIndex >= imgs.length) landingImgIndex = 0;
+
+      document.getElementById('lp-main-img').src = imgs[landingImgIndex];
+      const showNav = imgs.length > 1;
+      document.getElementById('lp-prev-btn').classList.toggle('hidden', !showNav);
+      document.getElementById('lp-next-btn').classList.toggle('hidden', !showNav);
+
+      const counter = document.getElementById('lp-img-counter');
+      if (showNav) {
+        counter.textContent = `${landingImgIndex + 1} / ${imgs.length}`;
+        counter.classList.remove('hidden');
+      } else {
+        counter.classList.add('hidden');
+      }
+
+      document.getElementById('lp-thumbs').innerHTML = imgs.map((src, i) => `
+        <img src="${src}" onclick="selectLandingImage(${i})" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border-2 border-gray-200 cursor-pointer shrink-0 transition ${i === landingImgIndex ? 'thumb-active' : 'opacity-75 hover:opacity-100'}" />
+      `).join('');
+    }
+
+    function stepLandingImage(delta) {
+      landingImgIndex += delta;
+      renderLandingGallery();
+    }
+
+    function selectLandingImage(idx) {
+      landingImgIndex = idx;
+      renderLandingGallery();
+    }
+
+    // ---------- عرض المنتجات في المتجر الرئيسي ----------
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      if (!products.length) {
+        grid.innerHTML = '<div class="col-span-full text-center text-gray-500 py-8">لا توجد منتجات حالياً.</div>';
+        return;
+      }
+      grid.innerHTML = products.map((p) => {
+        const img = getMainImg(p);
+        return `
+          <article class="bg-white rounded-3xl overflow-hidden border border-yellow-600/20 shadow-sm hover:shadow-md transition flex flex-col">
+            <div onclick="openProductLanding('${p.id}')" class="relative aspect-square bg-cream cursor-pointer overflow-hidden">
+              <img src="${img}" onerror="this.src='https://placehold.co/800x800/0b2b1e/d4af37?text=El+Bayt+Deco'" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+              <span class="absolute top-3 right-3 bg-royal/90 text-gold-light text-[11px] font-bold px-3 py-1 rounded-full">الدفع عند الاستلام</span>
+              ${(p.images && p.images.length > 1) ? `<span class="absolute bottom-3 left-3 bg-black/60 text-white text-[11px] px-2.5 py-0.5 rounded-full">${p.images.length} صور</span>` : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <h3 onclick="openProductLanding('${p.id}')" class="font-extrabold text-royal text-base mb-1 cursor-pointer hover:text-yellow-700 transition">${p.name}</h3>
+              <div class="text-lg font-extrabold text-gold mb-2">${Number(p.price).toLocaleString('ar-DZ')} دج</div>
+              ${p.desc ? `<p class="text-xs text-gray-600 line-clamp-2 mb-4">${p.desc}</p>` : '<div class="mb-4"></div>'}
+              <div class="mt-auto grid grid-cols-2 gap-2">
+                <button type="button" onclick="openProductLanding('${p.id}')" class="border border-yellow-600/40 text-royal font-bold py-2 rounded-xl text-xs hover:bg-cream transition">صفحة المنتج</button>
+                <button type="button" onclick="quickSelectProduct('${p.id}')" class="gold-gradient text-royal font-extrabold py-2 rounded-xl text-xs shadow hover:opacity-95 transition">اطلب الآن</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function quickSelectProduct(id) {
+      const p = products.find((item) => String(item.id) === String(id));
+      if (!p) return;
+      currentOrder.productId = p.id;
+      currentOrder.size = (p.sizes && p.sizes[0]) ? p.sizes[0] : 'قياسي';
+      currentOrder.color = (p.colors && p.colors[0]) ? p.colors[0] : 'قياسي';
+      currentOrder.qty = 1;
+      populateOrderVariantSelects(p);
+      updateOrderSummaryUI();
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function changeQty(delta) {
+      const p = products.find((item) => String(item.id) === String(currentOrder.productId)) || products[0];
+      const maxAvail = getMaxAllowedQty(p, currentOrder.size, currentOrder.color);
+
+      let next = currentOrder.qty + delta;
+      if (next < 1) next = 1;
+      if (maxAvail !== null && maxAvail > 0 && next > maxAvail) {
+        next = maxAvail;
+        showToast(`الكمية المتوفرة هي ${maxAvail} قطع فقط.`);
+      }
+      currentOrder.qty = next;
+      updateOrderSummaryUI();
+    }
+
+    function updateOrderSummaryUI() {
+      const p = products.find((item) => String(item.id) === String(currentOrder.productId)) || products[0];
+      if (!p) return;
+      currentOrder.productId = p.id;
+      document.getElementById('order-prod-img').src = getMainImg(p);
+      document.getElementById('order-prod-name').textContent = p.name;
+      const sTxt = currentOrder.size || 'لم يُختر بعد';
+      const cTxt = currentOrder.color || 'لم يُختر بعد';
+      document.getElementById('order-prod-variant').textContent = `النوع: ${sTxt} | اللون: ${cTxt}`;
+      document.getElementById('order-prod-price').textContent = `${Number(p.price).toLocaleString('ar-DZ')} دج`;
+
+      const badge = document.getElementById('order-stock-badge');
+      const submitBtn = document.getElementById('submit-order-btn');
+
+      const ts = currentOrder.size ? getTypeStock(p, currentOrder.size) : null;
+      const cs = currentOrder.color ? getColorStock(p, currentOrder.color) : null;
+
+      const lines = [];
+      let outOfStock = false;
+      if (ts !== null) {
+        if (ts <= 0) {
+          lines.push(`النوع (${currentOrder.size}): نفدت الكمية`);
+          outOfStock = true;
+        } else {
+          lines.push(`النوع (${currentOrder.size}): متوفر ${ts} قطعة`);
+        }
+      }
+      if (cs !== null) {
+        if (cs <= 0) {
+          lines.push(`اللون (${currentOrder.color}): نفدت الكمية`);
+          outOfStock = true;
+        } else {
+          lines.push(`اللون (${currentOrder.color}): متوفر ${cs} قطعة`);
+        }
+      }
+
+      if (lines.length) {
+        badge.classList.remove('hidden');
+        if (outOfStock) {
+          badge.className = 'text-xs font-bold px-3 py-2 rounded-xl border bg-red-50 text-red-700 border-red-200 space-y-0.5';
+          submitBtn.disabled = true;
+        } else {
+          badge.className = 'text-xs font-bold px-3 py-2 rounded-xl border bg-green-50 text-green-800 border-green-200 space-y-0.5';
+          submitBtn.disabled = false;
+          const maxAvail = getMaxAllowedQty(p, currentOrder.size, currentOrder.color);
+          if (maxAvail !== null && currentOrder.qty > maxAvail) currentOrder.qty = maxAvail;
+        }
+        badge.innerHTML = lines.map((l) => `<div>${l}</div>`).join('');
+      } else {
+        badge.classList.add('hidden');
+        submitBtn.disabled = false;
+      }
+
+      document.getElementById('order-qty').textContent = currentOrder.qty;
+      calculateTotal();
+    }
+
+    // ---------- الولايات (69 ولاية) والبلديات وحساب التوصيل ----------
+
+    // ---------- تحميل كل البلديات الـ 1,541 تلقائياً (مع الحفاظ على أسعار الجنوب) ----------
+    const SOUTHERN_WILAYA_CODES = new Set([
+      '01','03','07','08','11','30','32','33','37','39','45','47','49','50',
+      '51','52','53','54','55','56','57','58','59','65','66','69'
+    ]);
+
+    async function loadFullCommunesDataset() {
+      // يحاول أولاً قراءة ملف محلي communes.json إن رفعه المالك بجانب الصفحة على GitHub Pages،
+      // ثم ينتقل تلقائياً لمصدر JSON عام للبلديات الـ 1541
+      const sources = ['./communes.json'];
+      let rows = null;
+      for (const url of sources) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 500) {
+            rows = data;
+            break;
+          }
+        } catch (e) {}
+      }
+      if (!rows) return;
+
+      const byCode = {};
+      rows.forEach((r) => {
+        const rawCode = String(r.wilaya_code || r.wilaya_id || r.code || '').padStart(2, '0');
+        const cName = String(r.commune_name_ar || r.commune_name || r.name_ar || r.name || '').trim();
+        if (!rawCode || !cName) return;
+        if (!byCode[rawCode]) byCode[rawCode] = new Set();
+        byCode[rawCode].add(cName);
+      });
+
+      let updated = false;
+      wilayas = wilayas.map((w) => {
+        const code = String(w.code).padStart(2, '0');
+        const isSouth = SOUTHERN_WILAYA_CODES.has(code);
+        const home = (w.home !== undefined && w.home !== null) ? w.home : (isSouth ? 1500 : 1000);
+        const desk = (w.desk !== undefined && w.desk !== null) ? w.desk : (isSouth ? 1200 : 800);
+        if (byCode[code] && byCode[code].size > 0) {
+          updated = true;
+          const merged = Array.from(new Set([...(w.communes || []), ...Array.from(byCode[code])]));
+          return { ...w, home, desk, communes: merged };
+        }
+        return { ...w, home, desk };
+      });
+
+      if (updated) {
+        try { localStorage.setItem(KEY_WILAYAS, JSON.stringify(wilayas)); } catch (e) {}
+        const currentWilaya = document.getElementById('cust-wilaya')?.value;
+        if (currentWilaya) onWilayaChange();
+      }
+    }
+
+    function populateWilayas() {
+      const sel = document.getElementById('cust-wilaya');
+      sel.innerHTML = '<option value="">-- اختر الولاية (69 ولاية) --</option>' +
+        wilayas.map((w) => `<option value="${w.code}">${w.code} - ${w.name}</option>`).join('');
+    }
+
+    function onWilayaChange() {
+      const code = document.getElementById('cust-wilaya').value;
+      const communeSel = document.getElementById('cust-commune');
+      const manualInput = document.getElementById('cust-commune-manual');
+      manualInput.classList.add('hidden');
+      manualInput.value = '';
+
+      const w = wilayas.find((item) => item.code === code);
+      if (!w) {
+        communeSel.innerHTML = '<option value="">-- اختر الولاية أولاً --</option>';
+        document.getElementById('price-home-label').textContent = 'حسب الولاية';
+        document.getElementById('price-desk-label').textContent = 'حسب الولاية';
+        calculateTotal();
+        return;
+      }
+
+      document.getElementById('price-home-label').textContent = `${w.home} دج`;
+      document.getElementById('price-desk-label').textContent = `${w.desk} دج`;
+      communeSel.innerHTML = '<option value="">-- اختر البلدية --</option>' +
+        w.communes.map((c) => `<option value="${c}">${c}</option>`).join('') +
+        '<option value="__other__">بلدية أخرى (اكتبها يدوياً)</option>';
+      calculateTotal();
+    }
+
+    function onCommuneChange() {
+      const val = document.getElementById('cust-commune').value;
+      const manualInput = document.getElementById('cust-commune-manual');
+      if (val === '__other__') {
+        manualInput.classList.remove('hidden');
+        manualInput.focus();
+      } else {
+        manualInput.classList.add('hidden');
+      }
+    }
+
+    function calculateTotal() {
+      const p = products.find((item) => String(item.id) === String(currentOrder.productId)) || products[0];
+      const subtotal = p ? Number(p.price) * currentOrder.qty : 0;
+      const code = document.getElementById('cust-wilaya').value;
+      const w = wilayas.find((item) => item.code === code);
+      const deliveryRadio = document.querySelector('input[name="deliveryType"]:checked');
+      const deliveryType = deliveryRadio ? deliveryRadio.value : 'home';
+      const deliveryPrice = w ? (deliveryType === 'home' ? Number(w.home) : Number(w.desk)) : 0;
+
+      document.getElementById('summary-subtotal').textContent = `${subtotal.toLocaleString('ar-DZ')} دج`;
+      document.getElementById('summary-delivery').textContent = w ? `${deliveryPrice.toLocaleString('ar-DZ')} دج` : 'اختر الولاية';
+      document.getElementById('summary-total').textContent = `${(subtotal + deliveryPrice).toLocaleString('ar-DZ')} دج`;
+      return { subtotal, deliveryPrice, total: subtotal + deliveryPrice, deliveryType, wilaya: w, product: p };
+    }
+
+    // ---------- الحماية المتقدمة من الطلبات الوهمية ----------
+    let currentCaptchaAnswer = 0;
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 8) + 2;
+      const b = Math.floor(Math.random() * 8) + 1;
+      currentCaptchaAnswer = a + b;
+      const q = document.getElementById('captcha-question');
+      const inp = document.getElementById('captcha-answer');
+      if (q) q.textContent = `${a} + ${b}`;
+      if (inp) inp.value = '';
+    }
+
+    function isStrictAlgerianPhone(phone) {
+      const clean = (phone || '').replace(/[\s\-\.]/g, '');
+      if (!/^0[567]\d{8}$/.test(clean)) return false;
+      if (/^0[567](\d)\1{7}$/.test(clean)) return false;
+      if (/(\d)\1{5,}/.test(clean)) return false;
+      const blocked = [
+        '0512345678','0612345678','0712345678',
+        '0501234567','0601234567','0701234567',
+        '0500000000','0600000000','0700000000',
+        '0598765432','0698765432','0798765432',
+        '0501020304','0601020304','0701020304'
+      ];
+      return !blocked.includes(clean);
+    }
+
+    function getDailyDeviceOrderCount() {
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        const raw = JSON.parse(localStorage.getItem('elbayt_v6_daily_orders') || 'null');
+        if (raw && raw.date === today) return Number(raw.count) || 0;
+      } catch (e) {}
+      return 0;
+    }
+
+    function incrementDailyDeviceOrderCount() {
+      const today = new Date().toISOString().slice(0, 10);
+      const count = getDailyDeviceOrderCount() + 1;
+      localStorage.setItem('elbayt_v6_daily_orders', JSON.stringify({ date: today, count }));
+    }
+
+    async function fetchClientIP() {
+      try {
+        const res = await fetch('https://api.ipify.org?format=json');
+        const data = await res.json();
+        return data.ip || 'غير معروف';
+      } catch (e) {
+        return 'غير معروف';
+      }
+    }
+
+    // ---------- إرسال الطلب ----------
+    document.getElementById('order-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const formEl = this;
+
+      if (document.getElementById('hp-field').value.trim() !== '') return;
+
+      if (getDailyDeviceOrderCount() >= 3) {
+        showToast('تم بلوغ الحد الأقصى (3 طلبات في اليوم) من هذا الجهاز.');
+        return;
+      }
+
+      const calc = calculateTotal();
+      if (!calc.product) return;
+
+      if (calc.product.sizes && calc.product.sizes.length && !currentOrder.size) {
+        showToast('يرجى اختيار النوع أولاً.');
+        return;
+      }
+      if (calc.product.colors && calc.product.colors.length && !currentOrder.color) {
+        showToast('يرجى اختيار اللون أولاً.');
+        return;
+      }
+
+      const maxAvail = getMaxAllowedQty(calc.product, currentOrder.size || 'قياسي', currentOrder.color || 'قياسي');
+      if (maxAvail !== null && maxAvail <= 0) {
+        showToast('عذراً، نفدت الكمية للنوع أو اللون المختار.');
+        return;
+      }
+      if (maxAvail !== null && currentOrder.qty > maxAvail) {
+        showToast(`الكمية المتوفرة هي ${maxAvail} فقط.`);
+        return;
+      }
+
+      const ans = parseInt(document.getElementById('captcha-answer').value, 10);
+      if (isNaN(ans) || ans !== currentCaptchaAnswer) {
+        showToast('إجابة السؤال الحسابي غير صحيحة.');
+        generateCaptcha();
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim().replace(/\s+/g, '');
+      const communeSel = document.getElementById('cust-commune').value;
+      const communeManual = document.getElementById('cust-commune-manual').value.trim();
+      const commune = communeSel === '__other__' ? communeManual : communeSel;
+      const note = document.getElementById('cust-note').value.trim();
+
+      if (!isStrictAlgerianPhone(phone)) {
+        showToast('رقم الهاتف غير صحيح أو يبدو وهمياً (10 أرقام تبدأ بـ 05/06/07).');
+        return;
+      }
+
+      if (!calc.wilaya || !commune) {
+        showToast('يرجى اختيار الولاية والبلدية بشكل صحيح.');
+        return;
+      }
+
+      const ip = await fetchClientIP();
+
+      const orderObj = {
+        id: 'ORD-' + Date.now().toString().slice(-6),
+        date: new Date().toLocaleString('ar-DZ'),
+        productId: String(calc.product.id),
+        product: calc.product.name,
+        size: currentOrder.size || 'قياسي',
+        color: currentOrder.color || 'قياسي',
+        qty: currentOrder.qty,
+        name,
+        phone,
+        wilaya: `${calc.wilaya.code} - ${calc.wilaya.name}`,
+        commune,
+        deliveryType: calc.deliveryType === 'home' ? 'للمنزل' : 'للمكتب (Stop Desk)',
+        deliveryPrice: calc.deliveryPrice,
+        total: calc.total,
+        note,
+        ip,
+        status: 'pending'
+      };
+
+      orders.unshift(orderObj);
+      localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));
+      incrementDailyDeviceOrderCount();
+
+      if (settings.sheetsUrl) {
+        try {
+          fetch(settings.sheetsUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderObj)
+          }).catch(() => {});
+        } catch (err) {}
+      }
+
+      if (typeof window.fbq === 'function') {
+        try {
+          window.fbq('track', 'Purchase', {
+            content_ids: [String(calc.product.id)],
+            content_name: calc.product.name,
+            value: calc.total,
+            currency: 'DZD'
+          });
+        } catch (err) {}
+      }
+
+      const waText = `طلب جديد من El Bayt Déco\nالرقم: ${orderObj.id}\nالمنتج: ${orderObj.product}\nالنوع: ${orderObj.size} | اللون: ${orderObj.color}\nالكمية: ${orderObj.qty}\nالاسم: ${orderObj.name}\nالهاتف: ${orderObj.phone}\nالولاية: ${orderObj.wilaya}\nالبلدية: ${orderObj.commune}\nالتوصيل: ${orderObj.deliveryType}\nالمجموع: ${orderObj.total} دج`;
+      const waPhone = (settings.whatsapp || '213555000000').replace(/[^\d]/g, '');
+      document.getElementById('whatsapp-confirm-link').href = `https://wa.me/${waPhone}?text=${encodeURIComponent(waText)}`;
+      document.getElementById('success-details').textContent = `شكراً لك يا ${name}! رقم طلبك هو ${orderObj.id} بقيمة ${calc.total.toLocaleString('ar-DZ')} دج. سنتصل بك قريباً لتأكيد الشحن.`;
+      document.getElementById('success-modal').classList.remove('hidden');
+      formEl.reset();
+      currentOrder.qty = 1;
+      populateOrderVariantSelects(calc.product);
+      updateOrderSummaryUI();
+      onWilayaChange();
+      generateCaptcha();
+      renderAdminOrders();
+    });
+
+    function closeSuccessModal() {
+      document.getElementById('success-modal').classList.add('hidden');
+    }
+
+    // ---------- الصفحات القانونية ----------
+    function openLegalModal(type) {
+      const title = document.getElementById('legal-title');
+      const body = document.getElementById('legal-body');
+      if (type === 'privacy') {
+        title.textContent = 'سياسة الخصوصية';
+        body.innerHTML = '<p>يحترم متجر El Bayt Déco خصوصية زواره. نجمع فقط المعلومات الضرورية لتنفيذ طلباتكم (الاسم، رقم الهاتف، الولاية، البلدية) ولا نشاركها مع أي طرف ثالث خارج نطاق شركات التوصيل.</p><p>قد نستخدم ملفات تعريف الارتباط وأدوات قياس الإعلانات مثل Facebook Pixel لتحسين جودة خدماتنا.</p>';
+      } else if (type === 'terms') {
+        title.textContent = 'شروط الاستخدام';
+        body.innerHTML = '<p>تأكيد الطلب في المتجر يعني التزام الزبون الجاد باستلام الطلبية ودفع قيمتها عند الوصول. نرجو التأكد من صحة رقم الهاتف والولاية قبل الإرسال.</p>';
+      } else {
+        title.textContent = 'سياسة الاستبدال والاسترجاع';
+        body.innerHTML = '<p>يحق للزبون معاينة المنتج عند الاستلام، وفي حال وجود أي عيب مصنعي أو خطأ في النوع أو اللون يمكن استبدال المنتج خلال 48 ساعة من الاستلام عبر التواصل معنا على واتساب.</p>';
+      }
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    // ---------- لوحة تحكم المالك المخفية ----------
+    function checkSecretAdmin() {
+      const href = window.location.href || '';
+      if (href.includes('admin0012')) {
+        openAdminModal();
+      }
+    }
+
+    document.getElementById('footer-logo-trigger').addEventListener('click', () => {
+      logoClicks++;
+      clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1500);
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        openAdminModal();
+      }
+    });
+
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+    function checkAdminPassword() {
+      const pass = document.getElementById('admin-password-input').value;
+      if (pass === (settings.adminPass || '1234')) {
+        document.getElementById('admin-login-screen').classList.add('hidden');
+        document.getElementById('admin-panel-content').classList.remove('hidden');
+        switchAdminTab('products');
+        renderAdminProducts();
+        renderAdminWilayas();
+        renderAdminOrders();
+        loadAdminSettings();
+        renderDraftStockGrid();
+      } else {
+        showToast('كلمة المرور غير صحيحة!');
+      }
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-tab').forEach((el) => el.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-cream text-royal border border-gray-300 transition';
+      });
+      const activeBtn = document.getElementById('admin-tab-btn-' + tab);
+      if (activeBtn) {
+        activeBtn.className = 'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-royal text-gold-light border border-royal transition';
+      }
+    }
+
+    // ---------- إدارة المخزون المنفصل في لوحة التحكم (كل نوع لوحده + كل لون لوحده) ----------
+    function renderDraftStockGrid() {
+      const typeGrid = document.getElementById('draft-type-stock-grid');
+      const colorGrid = document.getElementById('draft-color-stock-grid');
+      if (!typeGrid || !colorGrid) return;
+
+      // حفظ القيم الحالية قبل إعادة الرسم
+      typeGrid.querySelectorAll('input[data-type-key]').forEach((inp) => {
+        const k = inp.getAttribute('data-type-key');
+        draftTypeStock[k] = inp.value.trim() === '' ? '' : Math.max(0, Number(inp.value) || 0);
+      });
+      colorGrid.querySelectorAll('input[data-color-key]').forEach((inp) => {
+        const k = inp.getAttribute('data-color-key');
+        draftColorStock[k] = inp.value.trim() === '' ? '' : Math.max(0, Number(inp.value) || 0);
+      });
+
+      const rawTypes = document.getElementById('new-prod-sizes').value.trim();
+      const rawColors = document.getElementById('new-prod-colors').value.trim();
+
+      const types = rawTypes ? rawTypes.split(',').map((s) => s.trim()).filter(Boolean) : ['قياسي'];
+      const colors = rawColors ? rawColors.split(',').map((c) => c.trim()).filter(Boolean) : ['قياسي'];
+
+      typeGrid.innerHTML = types.map((t) => {
+        const val = (Object.prototype.hasOwnProperty.call(draftTypeStock, t) && draftTypeStock[t] !== '') ? draftTypeStock[t] : '';
+        return `
+          <div class="flex items-center justify-between gap-2 bg-cream px-2.5 py-1.5 rounded-lg border">
+            <span class="font-bold text-royal truncate">${t}</span>
+            <input type="number" min="0" data-type-key="${t}" value="${val}" placeholder="غير محدد" class="w-20 border rounded-lg px-2 py-1 text-center bg-white" />
+          </div>
+        `;
+      }).join('');
+
+      colorGrid.innerHTML = colors.map((c) => {
+        const val = (Object.prototype.hasOwnProperty.call(draftColorStock, c) && draftColorStock[c] !== '') ? draftColorStock[c] : '';
+        return `
+          <div class="flex items-center justify-between gap-2 bg-cream px-2.5 py-1.5 rounded-lg border">
+            <span class="font-bold text-royal truncate">${c}</span>
+            <input type="number" min="0" data-color-key="${c}" value="${val}" placeholder="غير محدد" class="w-20 border rounded-lg px-2 py-1 text-center bg-white" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function readDraftTypeStockFromDOM() {
+      const obj = {};
+      document.querySelectorAll('#draft-type-stock-grid input[data-type-key]').forEach((inp) => {
+        const k = inp.getAttribute('data-type-key');
+        const v = inp.value.trim();
+        if (v !== '') obj[k] = Math.max(0, parseInt(v, 10) || 0);
+      });
+      return obj;
+    }
+
+    function readDraftColorStockFromDOM() {
+      const obj = {};
+      document.querySelectorAll('#draft-color-stock-grid input[data-color-key]').forEach((inp) => {
+        const k = inp.getAttribute('data-color-key');
+        const v = inp.value.trim();
+        if (v !== '') obj[k] = Math.max(0, parseInt(v, 10) || 0);
+      });
+      return obj;
+    }
+
+    // رفع الصور
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1080;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.onerror = () => resolve(null);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageUpload(e) {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        const dataUrl = await compressImageFile(f);
+        if (dataUrl) draftImages.push(dataUrl);
+      }
+      e.target.value = '';
+      renderDraftImages();
+      showToast('تم رفع الصور بنجاح.');
+    }
+
+    function addImageUrlToDraft() {
+      const inp = document.getElementById('new-prod-img-url');
+      const url = inp.value.trim();
+      if (!url) return;
+      draftImages.push(url);
+      inp.value = '';
+      renderDraftImages();
+    }
+
+    function removeDraftImage(idx) {
+      draftImages.splice(idx, 1);
+      renderDraftImages();
+    }
+
+    function renderDraftImages() {
+      document.getElementById('draft-images-preview').innerHTML = draftImages.map((src, i) => `
+        <div class="relative w-16 h-16 rounded-lg overflow-hidden border border-yellow-600/40">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeDraftImage(${i})" class="absolute top-0 right-0 bg-red-600 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-bl">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function resetProductForm() {
+      document.getElementById('edit-prod-id').value = '';
+      document.getElementById('new-prod-name').value = '';
+      document.getElementById('new-prod-price').value = '';
+      document.getElementById('new-prod-sizes').value = '';
+      document.getElementById('new-prod-colors').value = '';
+      document.getElementById('new-prod-desc').value = '';
+      document.getElementById('prod-form-title').textContent = 'إضافة منتج جديد';
+      document.getElementById('save-prod-btn').textContent = '+ إضافة المنتج';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      draftImages = [];
+      draftTypeStock = {};
+      draftColorStock = {};
+      renderDraftImages();
+      renderDraftStockGrid();
+    }
+
+    function editProduct(idx) {
+      const p = products[idx];
+      if (!p) return;
+      document.getElementById('edit-prod-id').value = p.id;
+      document.getElementById('new-prod-name').value = p.name;
+      document.getElementById('new-prod-price').value = p.price;
+      document.getElementById('new-prod-sizes').value = (p.sizes || []).join(', ');
+      document.getElementById('new-prod-colors').value = (p.colors || []).join(', ');
+      document.getElementById('new-prod-desc').value = p.desc || '';
+      draftImages = [...(p.images || [getMainImg(p)])];
+      draftTypeStock = { ...(p.typeStock || {}) };
+      draftColorStock = { ...(p.colorStock || {}) };
+      renderDraftImages();
+      renderDraftStockGrid();
+      document.getElementById('prod-form-title').textContent = 'تعديل المنتج';
+      document.getElementById('save-prod-btn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+    }
+
+    function saveProductFromForm() {
+      const name = document.getElementById('new-prod-name').value.trim();
+      const price = Number(document.getElementById('new-prod-price').value);
+      if (!name || !price) { showToast('يرجى إدخال اسم المنتج والسعر.'); return; }
+      const editId = document.getElementById('edit-prod-id').value;
+      const prodObj = {
+        id: editId || String(Date.now()).slice(-6),
+        name,
+        price,
+        desc: document.getElementById('new-prod-desc').value.trim(),
+        sizes: document.getElementById('new-prod-sizes').value.trim().split(',').map((s) => s.trim()).filter(Boolean),
+        colors: document.getElementById('new-prod-colors').value.trim().split(',').map((c) => c.trim()).filter(Boolean),
+        typeStock: readDraftTypeStockFromDOM(),
+        colorStock: readDraftColorStockFromDOM(),
+        images: draftImages.length ? [...draftImages] : ['https://placehold.co/800x800/0b2b1e/d4af37?text=El+Bayt+Deco']
+      };
+      if (editId) {
+        const i = products.findIndex((item) => String(item.id) === String(editId));
+        if (i !== -1) products[i] = prodObj;
+      } else {
+        products.unshift(prodObj);
+      }
+      try { localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products)); } catch (e) { showToast('امتلأت مساحة التخزين، يرجى استخدام روابط صور خارجية.'); }
+      renderProducts();
+      renderAdminProducts();
+      if (landingProduct && String(landingProduct.id) === String(prodObj.id)) {
+        openProductLanding(prodObj.id, false);
+      } else if (String(currentOrder.productId) === String(prodObj.id)) {
+        populateOrderVariantSelects(prodObj);
+        updateOrderSummaryUI();
+      }
+      resetProductForm();
+      showToast('تم حفظ المنتج والمخزون المنفصل بنجاح!');
+    }
+
+    function deleteProduct(idx) {
+      if (products.length <= 1) { showToast('يجب أن يبقى منتج واحد على الأقل.'); return; }
+      const removed = products[idx];
+      products.splice(idx, 1);
+      localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
+      renderProducts();
+      renderAdminProducts();
+      if (landingProduct && removed && String(landingProduct.id) === String(removed.id)) {
+        navigateToHome();
+      }
+      updateOrderSummaryUI();
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('admin-products-list').innerHTML = products.map((p, i) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-cream border rounded-xl p-2.5 text-xs gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${getMainImg(p)}" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-yellow-600/30" />
+            <div class="truncate">
+              <div class="font-bold text-royal truncate">${p.name}</div>
+              <div class="text-gold font-bold">${p.price} دج • ${(p.images || []).length} صور • المعرّف: ?p=${p.id}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1 shrink-0">
+            <button type="button" onclick="copyProductLink('${p.id}')" class="bg-royal text-gold-light px-3 py-1.5 rounded-lg font-bold hover:opacity-90">نسخ رابط صفحة الهبوط</button>
+            <button type="button" onclick="editProduct(${i})" class="bg-white border px-3 py-1.5 rounded-lg font-bold text-royal">تعديل</button>
+            <button type="button" onclick="deleteProduct(${i})" class="bg-red-100 text-red-700 px-3 py-1.5 rounded-lg font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminWilayas() {
+      document.getElementById('admin-wilayas-list').innerHTML = wilayas.map((w, i) => `
+        <div class="grid grid-cols-3 items-center gap-2 p-2 text-xs">
+          <div class="font-bold text-royal">${w.code} - ${w.name}</div>
+          <input type="number" id="w-home-${i}" value="${w.home}" class="border rounded-lg px-2 py-1 text-center" title="منزل" />
+          <input type="number" id="w-desk-${i}" value="${w.desk}" class="border rounded-lg px-2 py-1 text-center" title="مكتب" />
+        </div>
+      `).join('');
+    }
+
+    function saveWilayaPrices() {
+      wilayas.forEach((w, i) => {
+        w.home = Number(document.getElementById('w-home-' + i).value) || 0;
+        w.desk = Number(document.getElementById('w-desk-' + i).value) || 0;
+      });
+      localStorage.setItem(KEY_WILAYAS, JSON.stringify(wilayas));
+      onWilayaChange();
+      showToast('تم حفظ أسعار التوصيل بنجاح!');
+    }
+
+    // ---------- تأكيد الطلبية وخصم العدد من النوع لوحده واللون لوحده ----------
+    function confirmOrder(idx) {
+      const o = orders[idx];
+      if (!o) return;
+      if (o.status === 'confirmed') {
+        showToast('هذه الطلبية مؤكدة مسبقاً.');
+        return;
+      }
+
+      o.status = 'confirmed';
+      o.confirmedAt = new Date().toLocaleString('ar-DZ');
+
+      const qty = Number(o.qty) || 1;
+      const p = products.find((item) => String(item.id) === String(o.productId) || item.name === o.product);
+      if (p) {
+        if (p.typeStock && typeof p.typeStock === 'object' && Object.prototype.hasOwnProperty.call(p.typeStock, o.size)) {
+          p.typeStock[o.size] = Math.max(0, (Number(p.typeStock[o.size]) || 0) - qty);
+        }
+        if (p.colorStock && typeof p.colorStock === 'object' && Object.prototype.hasOwnProperty.call(p.colorStock, o.color)) {
+          p.colorStock[o.color] = Math.max(0, (Number(p.colorStock[o.color]) || 0) - qty);
+        }
+        localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
+      }
+
+      localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));
+
+      if (settings.sheetsUrl) {
+        try {
+          fetch(settings.sheetsUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'confirm_order',
+              id: o.id,
+              status: 'مؤكد',
+              productId: o.productId,
+              size: o.size,
+              color: o.color,
+              qty
+            })
+          }).catch(() => {});
+        } catch (err) {}
+      }
+
+      renderAdminOrders();
+      updateOrderSummaryUI();
+      showToast(`تم تأكيد الطلبية ${o.id} وخصم الكمية من النوع واللون.`);
+    }
+
+    function unconfirmOrder(idx) {
+      const o = orders[idx];
+      if (!o || o.status !== 'confirmed') return;
+
+      o.status = 'pending';
+      delete o.confirmedAt;
+
+      const qty = Number(o.qty) || 1;
+      const p = products.find((item) => String(item.id) === String(o.productId) || item.name === o.product);
+      if (p) {
+        if (p.typeStock && typeof p.typeStock === 'object' && Object.prototype.hasOwnProperty.call(p.typeStock, o.size)) {
+          p.typeStock[o.size] = (Number(p.typeStock[o.size]) || 0) + qty;
+        }
+        if (p.colorStock && typeof p.colorStock === 'object' && Object.prototype.hasOwnProperty.call(p.colorStock, o.color)) {
+          p.colorStock[o.color] = (Number(p.colorStock[o.color]) || 0) + qty;
+        }
+        localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
+      }
+
+      localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));
+      renderAdminOrders();
+      updateOrderSummaryUI();
+      showToast(`تمت إعادة الطلبية ${o.id} إلى غير مؤكدة وإرجاع الكمية للمخزون.`);
+    }
+
+    function deleteOrder(idx) {
+      if (!confirm('هل تريد حذف هذا الطلب؟')) return;
+      orders.splice(idx, 1);
+      localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));
+      renderAdminOrders();
+      showToast('تم حذف الطلب.');
+    }
+
+    function clearAllOrders() {
+      if (!orders.length) return;
+      if (!confirm('هل تريد حذف جميع الطلبات الواردة؟')) return;
+      orders = [];
+      localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));
+      renderAdminOrders();
+      showToast('تم حذف جميع الطلبات.');
+    }
+
+    // ---------- توليد وتحميل صورة بوليصة الطلب (نصف ورقة A5) ----------
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || '').split(' ');
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const testLine = line ? line + ' ' + word : word;
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function generateOrderReceiptDataUrl(o) {
+      const W = 800;
+      const H = 1130;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // خلفية بيضاء نظيفة للطباعة
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // إطار خارجي أنيق
+      ctx.strokeStyle = '#0b2b1e';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(32, 32, W - 64, H - 64);
+
+      // الشريط العلوي بالشعار
+      ctx.fillStyle = '#0b2b1e';
+      ctx.fillRect(34, 34, W - 68, 165);
+
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f1d279';
+      ctx.font = 'bold 46px Tajawal, sans-serif';
+      ctx.fillText('El Bayt Déco', W / 2, 105);
+
+      ctx.fillStyle = '#e5e7eb';
+      ctx.font = 'bold 22px Tajawal, sans-serif';
+      ctx.fillText('بوليصة طلب وتوصيل • الدفع عند الاستلام', W / 2, 148);
+
+      // رقم الطلب (بدون أي عبارة تأكيد هاتفية)
+      ctx.fillStyle = '#f8f6f1';
+      ctx.fillRect(54, 225, W - 108, 72);
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(54, 225, W - 108, 72);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0b2b1e';
+      ctx.font = 'bold 28px Tajawal, sans-serif';
+      ctx.fillText(`رقم الطلب: ${o.id}`, W / 2, 270);
+
+      let y = 355;
+      const drawRow = (label, value, highlight = false) => {
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#6b7280';
+        ctx.font = 'bold 21px Tajawal, sans-serif';
+        ctx.fillText(label, W - 65, y);
+
+        ctx.fillStyle = highlight ? '#0b2b1e' : '#111827';
+        ctx.font = highlight ? 'bold 28px Tajawal, sans-serif' : 'bold 25px Tajawal, sans-serif';
+        const lines = wrapCanvasText(ctx, value || '-', W - 260);
+        lines.forEach((ln, idx) => {
+          ctx.fillText(ln, W - 210, y + idx * 34);
+        });
+        y += Math.max(46, lines.length * 36 + 12);
+
+        ctx.strokeStyle = '#e5e7eb';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(60, y - 16);
+        ctx.lineTo(W - 60, y - 16);
+        ctx.stroke();
+      };
+
+      // عنوان قسم الزبون
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#0b2b1e';
+      ctx.font = 'bold 24px Tajawal, sans-serif';
+      ctx.fillText('معلومات الزبون والتوصيل', W - 60, y - 10);
+      y += 38;
+
+      drawRow('الاسم الكامل:', o.name, true);
+      drawRow('رقم الهاتف:', o.phone, true);
+      drawRow('الولاية:', o.wilaya);
+      drawRow('البلدية:', o.commune);
+      drawRow('نوع التوصيل:', o.deliveryType);
+      if (o.note) drawRow('ملاحظة:', o.note);
+
+      y += 18;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#0b2b1e';
+      ctx.font = 'bold 24px Tajawal, sans-serif';
+      ctx.fillText('تفاصيل الطلبية', W - 60, y - 6);
+      y += 38;
+
+      drawRow('المنتج:', o.product);
+      drawRow('النوع / اللون:', `${o.size || 'قياسي'}  |  ${o.color || 'قياسي'}`);
+      drawRow('الكمية:', String(o.qty || 1));
+      drawRow('سعر التوصيل:', `${Number(o.deliveryPrice || 0).toLocaleString('ar-DZ')} دج`);
+
+      // صندوق المجموع الكلي
+      const boxY = Math.max(y + 10, 885);
+      ctx.fillStyle = '#0b2b1e';
+      ctx.fillRect(54, boxY, W - 108, 105);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#f1d279';
+      ctx.font = 'bold 26px Tajawal, sans-serif';
+      ctx.fillText('المبلغ الكلي المطلوب عند الاستلام:', W - 80, boxY + 62);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 38px Tajawal, sans-serif';
+      ctx.fillText(`${Number(o.total || 0).toLocaleString('ar-DZ')} دج`, 80, boxY + 66);
+
+      // التاريخ والتذييل
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#6b7280';
+      ctx.font = 'bold 19px Tajawal, sans-serif';
+      ctx.fillText(`تاريخ الطلب: ${o.date || '-'}  •  شكراً لتسوقكم من El Bayt Déco`, W / 2, H - 65);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function downloadDataUrl(dataUrl, filename) {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function openOrderReceiptModal(idx) {
+      const o = orders[idx];
+      if (!o) return;
+      const dataUrl = generateOrderReceiptDataUrl(o);
+      document.getElementById('order-receipt-img').src = dataUrl;
+      document.getElementById('order-receipt-download-btn').onclick = () => {
+        downloadDataUrl(dataUrl, `order-${o.id}.png`);
+        showToast(`تم تحميل صورة الطلب ${o.id}`);
+      };
+      document.getElementById('order-receipt-modal').classList.remove('hidden');
+    }
+
+    function closeOrderReceiptModal() {
+      document.getElementById('order-receipt-modal').classList.add('hidden');
+    }
+
+    function downloadOrderImage(idx) {
+      const o = orders[idx];
+      if (!o) return;
+      const dataUrl = generateOrderReceiptDataUrl(o);
+      downloadDataUrl(dataUrl, `order-${o.id}.png`);
+      showToast(`تم تحميل صورة الطلب ${o.id}`);
+    }
+
+    function downloadAllConfirmedOrderImages() {
+      const confirmed = orders.filter((o) => o.status === 'confirmed');
+      if (!confirmed.length) {
+        showToast('لا توجد طلبيات مؤكدة لتنزيل صورها حالياً.');
+        return;
+      }
+      showToast(`جاري تنزيل ${confirmed.length} صور للطلبيات المؤكدة...`);
+      confirmed.forEach((o, i) => {
+        setTimeout(() => {
+          const dataUrl = generateOrderReceiptDataUrl(o);
+          downloadDataUrl(dataUrl, `confirmed-${o.id}.png`);
+        }, i * 450);
+      });
+    }
+
+    function renderAdminOrders() {
+      const box = document.getElementById('admin-orders-list');
+      const confirmedCount = orders.filter((o) => o.status === 'confirmed').length;
+      const dlAllBtn = document.getElementById('download-all-confirmed-btn');
+      if (dlAllBtn) {
+        dlAllBtn.textContent = `⬇ تنزيل صور المؤكدة (${confirmedCount})`;
+        dlAllBtn.disabled = confirmedCount === 0;
+        dlAllBtn.classList.toggle('opacity-50', confirmedCount === 0);
+        dlAllBtn.classList.toggle('cursor-not-allowed', confirmedCount === 0);
+      }
+
+      if (!orders.length) {
+        box.innerHTML = '<div class="text-center text-xs text-gray-500 py-6">لا توجد طلبات مسجلة بعد.</div>';
+        return;
+      }
+      box.innerHTML = orders.map((o, i) => {
+        const isConfirmed = o.status === 'confirmed';
+        return `
+        <div class="bg-cream border ${isConfirmed ? 'border-green-300 bg-green-50/40' : ''} rounded-xl p-3 text-xs space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between font-bold text-royal gap-2">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="openOrderReceiptModal(${i})" title="اضغط لفتح صورة الطلب">
+              <span class="underline decoration-dotted">${o.id} - ${o.name}</span>
+              ${isConfirmed
+                ? '<span class="bg-green-100 text-green-800 border border-green-200 px-2 py-0.5 rounded-full text-[10px] font-bold">مؤكدة ✓</span>'
+                : '<span class="bg-yellow-100 text-yellow-800 border border-yellow-200 px-2 py-0.5 rounded-full text-[10px] font-bold">بانتظار التأكيد</span>'}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-gold ml-1">${o.total} دج</span>
+              <button type="button" onclick="openOrderReceiptModal(${i})" class="bg-white border border-yellow-600/40 text-royal px-2.5 py-1 rounded-lg font-bold hover:bg-yellow-50 transition">صورة الطلب</button>
+              <button type="button" onclick="downloadOrderImage(${i})" class="bg-royal text-gold-light px-2.5 py-1 rounded-lg font-bold hover:opacity-90 transition" title="تحميل صورة هذه الطلبية">⬇ تحميل</button>
+              ${!isConfirmed
+                ? `<button type="button" onclick="confirmOrder(${i})" class="bg-green-600 text-white px-2.5 py-1 rounded-lg font-bold hover:bg-green-700 transition">تأكيد الطلبية</button>`
+                : `<button type="button" onclick="unconfirmOrder(${i})" class="bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-200 transition">إلغاء التأكيد</button>`}
+              <button type="button" onclick="deleteOrder(${i})" class="bg-red-100 text-red-700 px-2.5 py-1 rounded-lg font-bold hover:bg-red-200">حذف</button>
+            </div>
+          </div>
+          <div class="text-gray-600 cursor-pointer" onclick="openOrderReceiptModal(${i})">${o.product} (النوع: ${o.size} / اللون: ${o.color}) × ${o.qty}</div>
+          <div class="text-gray-500">${o.phone} • ${o.wilaya} - ${o.commune} (${o.deliveryType})${o.ip ? ' • IP: ' + o.ip : ''}</div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function loadAdminSettings() {
+      document.getElementById('setting-whatsapp').value = settings.whatsapp || '';
+      document.getElementById('setting-sheets').value = settings.sheetsUrl || '';
+      document.getElementById('setting-pixel').value = settings.pixelId || '';
+      document.getElementById('setting-admin-pass').value = settings.adminPass || '1234';
+    }
+
+    function saveStoreSettings() {
+      settings = {
+        whatsapp: document.getElementById('setting-whatsapp').value.trim(),
+        sheetsUrl: document.getElementById('setting-sheets').value.trim(),
+        pixelId: document.getElementById('setting-pixel').value.trim(),
+        adminPass: document.getElementById('setting-admin-pass').value.trim() || '1234'
+      };
+      localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
+      initFacebookPixel();
+      showToast('تم حفظ الإعدادات بنجاح!');
+    }
+
+    window.addEventListener('popstate', () => {
+      const pid = getRequestedProductId();
+      if (pid) {
+        openProductLanding(pid, false);
+      } else {
+        navigateToHome();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initFacebookPixel();
+      renderProducts();
+      populateWilayas();
+      loadFullCommunesDataset();
+      if (products[0]) {
+        populateOrderVariantSelects(products[0]);
+      }
+      updateOrderSummaryUI();
+      generateCaptcha();
+
+      const requestedPid = getRequestedProductId();
+      if (requestedPid) {
+        openProductLanding(requestedPid, false);
+      }
+
+      checkSecretAdmin();
+    });
+  </script>
+</body>
+</html>
